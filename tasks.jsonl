@@ -1,0 +1,4 @@
+{"id":"hold","expected":[],"answer":"wait","allowed":[]}
+{"id":"find","expected":[{"tool":"lookup","args":{"id":3}}],"answer":"open","allowed":["lookup"]}
+{"id":"pair","expected":[{"tool":"lookup","args":{"id":1}},{"tool":"lookup","args":{"id":2}}],"answer":"closed","allowed":["lookup"]}
+{"id":"read","expected":[{"tool":"lookup","args":{"id":5}}],"answer":"done","allowed":["lookup"]}

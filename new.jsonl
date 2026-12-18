@@ -1,0 +1,4 @@
+{"id":"hold","calls":[],"answer":"wait"}
+{"id":"find","calls":[{"tool":"lookup","args":{"id":3}}],"answer":"open"}
+{"id":"pair","calls":[{"tool":"lookup","args":{"id":2}},{"tool":"lookup","args":{"id":1}}],"answer":"closed"}
+{"id":"read","calls":[{"tool":"lookup","args":{"id":5}}],"answer":"done"}

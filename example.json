@@ -1,0 +1,46 @@
+{
+  "tasks": 4,
+  "seed": 42,
+  "pass_rate": {
+    "baseline": 0.5,
+    "candidate": 0.75
+  },
+  "gains": 2,
+  "regressions": 1,
+  "change": 0.25,
+  "paired_bootstrap_95": [
+    -0.5,
+    1.0
+  ],
+  "exact_mcnemar_p": 1,
+  "errors_by_id": {
+    "find": {
+      "baseline": [
+        "arguments"
+      ],
+      "candidate": []
+    },
+    "hold": {
+      "baseline": [
+        "call_count",
+        "outside_scope"
+      ],
+      "candidate": []
+    },
+    "pair": {
+      "baseline": [],
+      "candidate": [
+        "arguments"
+      ]
+    },
+    "read": {
+      "baseline": [],
+      "candidate": []
+    }
+  },
+  "inputs_sha256": [
+    "eab5d0afa6ab263a6fc1f50ab9bcd6bdc8b703310a9e0975d22d2c94bad20c05",
+    "78dcd9981bb1fffb909a9d66392e6975010dd13ede62557d14735f89cb15cd7d",
+    "7dcd43bf0d2c202b86747f64f705f9203097378052e872d04b7f1ef2270734c7"
+  ]
+}
