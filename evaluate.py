@@ -1,4 +1,5 @@
 """Compare paired tool-use traces on an immutable task manifest."""
+
 import argparse
 import hashlib
 import json
@@ -30,10 +31,19 @@ def grade(task: dict, trace: dict) -> list[str]:
         errors.append("outside_scope")
     if len(calls) != len(task["expected"]):
         errors.append("call_count")
-    for actual, expected in zip(calls, task["expected"]):
+    actual_steps = [json.dumps(c, sort_keys=True) for c in calls]
+    expected_steps = [json.dumps(c, sort_keys=True) for c in task["expected"]]
+    reordered = actual_steps != expected_steps and sorted(actual_steps) == sorted(
+        expected_steps
+    )
+    if reordered:
+        errors.append("tool_order")
+    for actual, expected in zip([] if reordered else calls, task["expected"]):
         if actual["tool"] != expected["tool"]:
             errors.append("tool_order")
-        elif json.dumps(actual["args"], sort_keys=True) != json.dumps(expected["args"], sort_keys=True):
+        elif json.dumps(actual["args"], sort_keys=True) != json.dumps(
+            expected["args"], sort_keys=True
+        ):
             errors.append("arguments")
     if trace["answer"] != task["answer"]:
         errors.append("answer")
@@ -53,11 +63,19 @@ def compare(tasks: dict, base: dict, candidate: dict, seed: int = 42) -> dict:
     n = wins + losses
     tail = sum(comb(n, i) for i in range(min(wins, losses) + 1))
     rng = random.Random(seed)
-    samples = sorted(sum(rng.choices(delta, k=len(delta))) / len(delta) for _ in range(4000))
+    samples = sorted(
+        sum(rng.choices(delta, k=len(delta))) / len(delta) for _ in range(4000)
+    )
     return {
-        "tasks": len(tasks), "seed": seed,
-        "pass_rate": {k: mean(not v[k] for v in detail.values()) for k in ("baseline", "candidate")},
-        "gains": wins, "regressions": losses, "change": mean(delta),
+        "tasks": len(tasks),
+        "seed": seed,
+        "pass_rate": {
+            k: mean(not v[k] for v in detail.values())
+            for k in ("baseline", "candidate")
+        },
+        "gains": wins,
+        "regressions": losses,
+        "change": mean(delta),
         "paired_bootstrap_95": [samples[99], samples[3899]],
         "exact_mcnemar_p": min(1, 2 * tail / 2**n),
         "errors_by_id": detail,
@@ -70,7 +88,9 @@ if __name__ == "__main__":
     parser.add_argument("--gate", action="store_true", help="Fail on any regression")
     args = parser.parse_args()
     result = compare(*(load(path) for path in args.files))
-    result["inputs_sha256"] = [hashlib.sha256(p.read_bytes()).hexdigest() for p in args.files]
+    result["inputs_sha256"] = [
+        hashlib.sha256(p.read_bytes()).hexdigest() for p in args.files
+    ]
     print(json.dumps(result, indent=2))
     if args.gate and result["regressions"]:
         raise SystemExit(1)

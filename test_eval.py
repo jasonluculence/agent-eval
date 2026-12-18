@@ -5,9 +5,13 @@ from evaluate import compare, grade, load
 
 class Comparison(unittest.TestCase):
     def setUp(self):
-        self.t, self.a, self.b = map(load, map(Path, ("tasks.jsonl", "base.jsonl", "new.jsonl")))
+        self.t, self.a, self.b = map(
+            load, map(Path, ("tasks.jsonl", "base.jsonl", "new.jsonl"))
+        )
 
     def test_paired(self):
+        self.assertEqual(grade(self.t["pair"], self.b["pair"]), ["tool_order"])
+        self.assertEqual(grade(self.t["find"], self.a["find"]), ["arguments"])
         report = compare(self.t, self.a, self.b)
         self.assertEqual((report["gains"], report["regressions"]), (2, 1))
         self.assertEqual(report["exact_mcnemar_p"], 1)
@@ -25,5 +29,9 @@ class Comparison(unittest.TestCase):
 
     def test_significance(self):
         tasks = {str(i): self.t["hold"] for i in range(6)}
-        report = compare(tasks, dict.fromkeys(tasks, self.a["hold"]), dict.fromkeys(tasks, self.b["hold"]))
+        report = compare(
+            tasks,
+            dict.fromkeys(tasks, self.a["hold"]),
+            dict.fromkeys(tasks, self.b["hold"]),
+        )
         self.assertEqual(report["exact_mcnemar_p"], 0.03125)
