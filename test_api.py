@@ -1,7 +1,12 @@
+import json
+import os
+import unittest
+from pathlib import Path
 from tempfile import TemporaryDirectory
-import os, unittest
 from unittest.mock import patch
+
 from fastapi.testclient import TestClient
+
 from server import app
 
 
@@ -11,11 +16,21 @@ class Api(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.enterContext(patch.dict(os.environ, APP_DB=tmp.name + "/test.db"))
         self.client = TestClient(app)
-        self.key = self.client.post("/api/demo", json={}).json()
+        self.batch = {
+            k: list(map(json.loads, Path(path).read_text().splitlines()))
+            for k, path in zip(
+                ("tasks", "baseline", "candidate"),
+                ("tasks.jsonl", "base.jsonl", "new.jsonl"),
+            )
+        }
+        self.batch["name"] = "test"
+        self.key = self.client.post("/api/runs", json=self.batch).json()
         self.url = "/api/runs/" + self.key
 
     def test_repeat(self):
-        self.assertEqual(self.key, self.client.post("/api/demo", json={}).json())
+        self.assertEqual(
+            self.key, self.client.post("/api/runs", json=self.batch).json()
+        )
         self.assertEqual(self.client.get(self.url).json()["report"]["regressions"], 1)
 
     def test_review(self):
@@ -35,7 +50,9 @@ class Api(unittest.TestCase):
         self.assertEqual(self.client.post("/api/runs", json={}).status_code, 422)
         self.assertEqual(
             self.client.post(
-                "/api/demo", json={}, headers={"origin": "https://other.example"}
+                "/api/runs",
+                json=self.batch,
+                headers={"origin": "https://other.example"},
             ).status_code,
             403,
         )

@@ -6,9 +6,17 @@ module.exports = defineConfig({
     baseURL: "http://127.0.0.1:8708",
     launchOptions: process.env.LOCAL_CHROME ? { channel: "chrome" } : {},
   },
-  webServer: {
-    command: "python -m uvicorn server:app --port 8708",
-    url: "http://127.0.0.1:8708/api/health",
-    env: { APP_DB: `local/browser-${process.pid}.db`, DATABASE_URL: "" },
-  },
+  webServer: [
+    { command: "python route_check.py", port: 8961, host: "127.0.0.1" },
+    {
+      command: "python -m uvicorn server:app --port 8708",
+      url: "http://127.0.0.1:8708/api/health",
+      env: {
+        APP_DB: `local/browser-${process.pid}-${Date.now()}.db`,
+        DATABASE_URL: "",
+        TRACE_BASELINE: "http://127.0.0.1:8961/lines",
+        TRACE_CANDIDATE: "http://127.0.0.1:8961/syntax",
+      },
+    },
+  ],
 });

@@ -68,7 +68,7 @@ export function Shell({
         {children}
       </main>
       <footer>
-        Local workspace · Data stays on this machine{" "}
+        Local workspace{" "}
         <a href="/api/health" target="_blank" rel="noreferrer">
           Service status <ArrowUpRight size={14} />
         </a>

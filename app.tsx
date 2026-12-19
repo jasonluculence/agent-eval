@@ -12,11 +12,17 @@ type Call = { tool: string; args: object };
 type Row = { answer: string; calls: Call[] };
 type Note = { decision: string; reason: string };
 type Run = {
+  created: string;
+  capture?: {
+    execution: string;
+    started: string;
+    latency_ms: Record<string, Record<string, number>>;
+  };
   name: string;
   id: string;
   tasks: Record<
     string,
-    { expected: Call[]; answer: string; allowed: string[] }
+    { prompt?: string; expected: Call[]; answer: string; allowed: string[] }
   >;
   baseline: Record<string, Row>;
   candidate: Record<string, Row>;
@@ -33,23 +39,29 @@ type Run = {
 };
 const pct = (x: number) => +(x * 100).toFixed(1) + "%";
 function App() {
-  const [list, setList] = state<{ id: string; name: string }[]>([]),
+  const [live, mode] = state(false),
+    [configured, ready] = state(false),
+    [list, setList] = state<{ id: string; name: string }[]>([]),
     [run, setRun] = state<Run>(),
     [task, pick] = state(""),
     [filter, setFilter] = state("All"),
     [error, fail] = state(""),
-    [busy, lock] = state(false),
+    [busy, lock] = state(true),
     [saved, setSaved] = state(false);
   const dialog = useRef<HTMLDialogElement>(null);
   async function load(key?: string, batch?: object) {
     lock(true);
     fail("");
     try {
-      if (batch) key = await api<string>("runs", batch);
-      let items = await api<typeof list>("runs");
-      if (!items.length || key === "demo") {
-        key = await api<string>("demo", {});
-        items = await api<typeof list>("runs");
+      if (batch) key = await api<string>(live ? "live" : "runs", batch);
+      const [items, config] = await Promise.all([
+        api<typeof list>("runs"),
+        api<{ configured: boolean }>("agents"),
+      ]);
+      ready(config.configured);
+      if (!items.length) {
+        setRun(undefined);
+        return;
       }
       const r = await api<Run>("runs/" + (key || items[0].id));
       setList(items);
@@ -73,7 +85,7 @@ function App() {
     const data = new FormData(form);
     try {
       const body: Record<string, unknown> = { name: data.get("name") };
-      for (const k of ["tasks", "baseline", "candidate"]) {
+      for (const k of live ? ["tasks"] : ["tasks", "baseline", "candidate"]) {
         const raw = await read(data.get(k) as File);
         body[k] = raw
           .trim()
@@ -121,41 +133,72 @@ function App() {
       error={error}
       actions={
         <>
-          <button onClick={() => load("demo")} disabled={busy}>
-            Sample
-          </button>
           <button
-            className="primary"
-            disabled={busy}
             onClick={() => {
+              mode(false);
               fail("");
               dialog.current?.showModal();
             }}
+            disabled={busy}
+          >
+            Import traces
+          </button>
+          <button
+            className="primary"
+            onClick={() => {
+              mode(true);
+              fail("");
+              dialog.current?.showModal();
+            }}
+            disabled={busy}
           >
             <Plus size={16} />
-            New comparison
+            Live run
           </button>
         </>
       }
     >
-      <dialog ref={dialog}>
+      <dialog
+        ref={dialog}
+        onCancel={(e) => {
+          if (busy) e.preventDefault();
+        }}
+      >
         <form
+          key={String(live)}
           className="stack"
           onSubmit={(e) => {
             e.preventDefault();
             void upload(e.currentTarget);
           }}
         >
-          <h2>Compare JSONL traces</h2>
-          <p>
-            Use matching IDs across all three files. Up to 1,000 tasks and 2 MB
-            combined. Use redacted data only.
-          </p>
+          <h2>{live ? "Run both agents" : "Compare JSONL traces"}</h2>
+          {live ? (
+            <>
+              <p>
+                Upload up to 25 tasks. Each agent receives only the task ID and
+                prompt. Use isolated agents with read-only tools. The results
+                and prompts are saved.
+              </p>
+              {!configured && (
+                <div className="box">
+                  Set TRACE_BASELINE and TRACE_CANDIDATE to two different local
+                  HTTP adapter URLs and restart the server. See the README for
+                  setup.
+                </div>
+              )}
+            </>
+          ) : (
+            <p>
+              Use matching IDs across all three files. Up to 1,000 tasks and 2
+              MB combined. Use redacted data only.
+            </p>
+          )}
           <label>
             Run name
             <input name="name" required maxLength={80} />
           </label>
-          {["tasks", "baseline", "candidate"].map((k) => (
+          {(live ? ["tasks"] : ["tasks", "baseline", "candidate"]).map((k) => (
             <label key={k}>
               {k}
               <input type="file" name={k} required />
@@ -165,6 +208,7 @@ function App() {
           <div className="row">
             <button
               type="button"
+              disabled={busy}
               onClick={() => {
                 dialog.current?.close();
                 fail("");
@@ -172,8 +216,11 @@ function App() {
             >
               Cancel
             </button>
-            <button className="primary" disabled={busy}>
-              Compare
+            <button
+              className="primary"
+              disabled={busy || (live && !configured)}
+            >
+              {busy ? "Working…" : live ? "Run comparison" : "Compare"}
             </button>
           </div>
         </form>
@@ -184,7 +231,10 @@ function App() {
             <div>
               <small>Evaluation runs / {run.id.slice(0, 8)}</small>
               <h1>{run.name}</h1>
-              <p>Paired comparison across {report.tasks} tasks</p>
+              <p>
+                {run.capture ? "Live capture" : "Imported traces"} ·{" "}
+                {report.tasks} tasks · {new Date(run.created).toLocaleString()}
+              </p>
             </div>
             <div className="end">
               <select
@@ -242,8 +292,18 @@ function App() {
             />
             <Metric
               label="95% paired interval"
-              value={report.paired_bootstrap_95.map(pct).join(" … ")}
-              sub={"Exact McNemar p = " + report.exact_mcnemar_p.toPrecision(3)}
+              value={
+                report.tasks < 2 || report.gains + report.regressions === 0 ? (
+                  <span style={{ fontSize: 20 }}>Insufficient variation</span>
+                ) : (
+                  report.paired_bootstrap_95.map(pct).join(" … ")
+                )
+              }
+              sub={
+                report.gains + report.regressions === 0
+                  ? "No pass/fail changes"
+                  : "Exact McNemar p = " + report.exact_mcnemar_p.toPrecision(3)
+              }
             />
           </div>
           <div
@@ -310,6 +370,9 @@ function App() {
               <aside className="stack" key={run.id + selected}>
                 <h2>Trace · {selected}</h2>
                 <div>
+                  {run.tasks[selected].prompt && (
+                    <p>{run.tasks[selected].prompt}</p>
+                  )}
                   <small>Expected order</small>
                   <pre>
                     {run.tasks[selected].expected
@@ -323,7 +386,11 @@ function App() {
                 <div className="pair">
                   {(["baseline", "candidate"] as const).map((k) => (
                     <div key={k} className="stack">
-                      <small>{k}</small>
+                      <small>
+                        {k}{" "}
+                        {run.capture &&
+                          run.capture.latency_ms[selected][k] + " ms"}
+                      </small>
                       <pre>
                         {run[k][selected].calls
                           .map(
@@ -408,9 +475,63 @@ function App() {
           </div>
         </>
       ) : (
-        <button disabled={busy} onClick={() => load()}>
-          {busy ? "Loading…" : "Retry"}
-        </button>
+        <div className="stack">
+          <small>Evaluation workspace</small>
+          <h1>{busy ? "Loading runs…" : "Compare your first run"}</h1>
+          <p>
+            Track what changed between two versions of an agent. Results appear
+            here after a successful run or import.
+          </p>
+          <div className="pair">
+            <section className="stack">
+              <h2>Run two agents</h2>
+              <p>
+                Send the same tasks to two local endpoints. Inspect calls,
+                answer quality and response times side by side.
+              </p>
+              <div className="box">
+                {configured
+                  ? "Two adapter addresses configured"
+                  : "Set TRACE_BASELINE and TRACE_CANDIDATE on the server to enable execution."}
+              </div>
+              <button
+                className="primary"
+                disabled={busy}
+                onClick={() => {
+                  mode(true);
+                  fail("");
+                  dialog.current?.showModal();
+                }}
+              >
+                {configured ? "Start live run" : "View setup"}
+              </button>
+            </section>
+            <section className="stack">
+              <h2>Evaluate recorded calls</h2>
+              <p>
+                Already have traces? Compare your baseline and candidate against
+                a shared task manifest.
+              </p>
+              <pre>
+                tasks.jsonl Reference answers and allowed tools{"\n"}
+                baseline.jsonl Previous version{"\n"}candidate.jsonl New version
+              </pre>
+              <button
+                disabled={busy}
+                onClick={() => {
+                  mode(false);
+                  fail("");
+                  dialog.current?.showModal();
+                }}
+              >
+                Choose files
+              </button>
+            </section>
+          </div>
+          <button disabled={busy} onClick={() => load()}>
+            Refresh history
+          </button>
+        </div>
       )}
     </Shell>
   );

@@ -1,0 +1,2 @@
+{"id":"service","prompt":"server.py","expected":[{"tool":"read_source","args":{"file":"server.py"}}],"allowed":["read_source"],"answer":"6"}
+{"id":"shell","prompt":"base.py","expected":[{"tool":"read_source","args":{"file":"base.py"}}],"allowed":["read_source"],"answer":"2"}

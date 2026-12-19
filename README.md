@@ -1,14 +1,12 @@
 # Trace
 
-Find a broken tool sequence even when the overall pass rate improves. Compare two sets of recorded agent calls, inspect the exact arguments and save a review decision without changing the scores.
+Run two versions of a tool-using agent against the same tasks. Inspect the calls and response times behind a score change, record review decisions and export the evidence.
 
-**Try it.** Open the sample, select **pair** and compare the lookup order. Both answers are correct. Only the baseline follows the reference plan. Mark it blocked, reload, then export the report. Select **New comparison** to import the three JSONL fixtures below or your own traces.
+A new workspace starts empty. **Live run** executes two configured HTTP adapters. **Import traces** evaluates existing JSONL logs without contacting an agent. A review changes the decision attached to a task, never its measured result.
 
-The React client submits validated records to FastAPI. The server hashes normalized input and the run name for idempotency, computes the paired statistics once and stores the report. A review replaces the previous decision for that task. Reimporting an identical run reuses its reviews. Each import is limited to 1,000 tasks and 2 MB.
+![A live local comparison of two route discovery algorithms](preview.png)
 
-SQLite defaults to `local/trace.db`. Set `DATABASE_URL` to a dedicated PostgreSQL connection string before starting the API to use Postgres instead. Tables initialize on first use. CI checks both stores. Data does not migrate between them automatically. A remote database will receive the imported traces.
-
-![Desktop view using example data](preview.png)
+The screenshot shows a real local run of the two source inspection programs below. Timing includes HTTP overhead. These programs use Python parsing, not a language model. The two checks verify integration and do not establish a model benchmark.
 
 ## Run locally
 
@@ -22,6 +20,44 @@ python -m uvicorn server:app --host 127.0.0.1 --port 8000
 ~~~
 
 Open [the workspace](http://127.0.0.1:8000). The web UI is for one trusted local operator. Keep it bound to loopback. There is no login or tenant isolation. Use synthetic or redacted inputs. Exports may contain everything you imported.
+
+## Capture a live run
+
+For a reproducible first run, use a second terminal in the same environment to run `python route_check.py`. The bundled adapters count GET and POST decorators in two allowlisted source files using line matching and Python syntax trees. They read the files at request time. Set the following variables **before** starting or restarting the Trace API.
+
+~~~sh
+export TRACE_BASELINE=http://127.0.0.1:8961/lines
+export TRACE_CANDIDATE=http://127.0.0.1:8961/syntax
+python -m uvicorn server:app --host 127.0.0.1 --port 8000
+~~~
+
+In PowerShell use `$env:TRACE_BASELINE='http://127.0.0.1:8961/lines'` and `$env:TRACE_CANDIDATE='http://127.0.0.1:8961/syntax'` instead of the two export commands.
+
+Choose **Live run**, give it a name and upload [routes.jsonl](routes.jsonl). Run the comparison and inspect each reported call. If you add a route, review and update the reference count separately.
+
+### Connect your own agents
+
+Replace the two URLs with distinct, trusted loopback adapters. Each must accept a JSON POST. For a live task the manifest adds a nonempty `prompt` to the reference schema below. Trace sends only the ID and prompt.
+
+~~~json
+{"id":"service","prompt":"server.py"}
+~~~
+
+Return a matching ID, ordered tool calls and a string answer.
+
+~~~json
+{"id":"service","calls":[{"tool":"read_source","args":{"file":"server.py"}}],"answer":"6"}
+~~~
+
+- Trace accepts HTTP on 127.0.0.1 with an explicit port. The UI cannot override addresses. Redirects and environment proxies are disabled for these requests. Model credentials belong in your adapter. Your adapter controls any onward requests, charges and tool effects.
+- Calls run concurrently within a pair and sequentially across tasks. Limits are 25 tasks, 30 seconds per request, 32 KiB per reply and 120 seconds per batch. A failure aborts storage. Already executed tools cannot be rolled back. Use isolated, read-only tools.
+- Each successful execution has a new ID, UTC start time and per-task latency in milliseconds. Reviews attach to that run. Recorded calls are self-reported by the adapters. Use independent instrumentation if verification matters.
+
+## Storage and imports
+
+SQLite defaults to `local/trace.db`. Set `DATABASE_URL` to a dedicated PostgreSQL connection string before starting the API to use Postgres instead. CI tests both. Inputs, prompts and reviews are stored in the selected database. Exports include the recorded data. A remote database receives that data.
+
+Imports support up to 1,000 tasks and a combined 2 MB request. Reimporting identical normalized traces with the same name reuses the previous report and reviews. The former automatically seeded example is excluded from history without deleting it. An existing review remains accessible at `GET /api/runs/{id}`.
 
 ## Verify
 
@@ -44,7 +80,7 @@ python evaluate.py tasks.jsonl base.jsonl new.jsonl
 python evaluate.py tasks.jsonl base.jsonl new.jsonl --gate
 ~~~
 
-The second command intentionally exits 1. In [the sample report](example.json), 2/4 tasks pass in the baseline and 3/4 in the candidate. Two tasks improve. The candidate reverses the required calls on **pair** despite returning the correct final answer. The strict gate blocks any newly failing task, even if other tasks improved.
+The second command intentionally exits 1. In [the CLI test fixture](example.json), 2/4 tasks pass in the baseline and 3/4 in the candidate. Two tasks improve. The candidate reverses the required calls on **pair** despite returning the correct final answer. The strict gate blocks any newly failing task, even if other tasks improved.
 
 ## Data contract
 
@@ -66,4 +102,4 @@ flowchart TD
 
 Resampling the same task on both sides preserves task difficulty. The interval uses 4,000 paired bootstrap draws seeded at 42. The two-sided exact McNemar test counts only discordant pairs under an equal-direction null. Here p = 1 and the descriptive interval spans −50 to +100 percentage points. Four invented examples cannot establish a model improvement.
 
-Use independent tasks. Repeated traces of one prompt require grouped resampling. This implementation assumes well-formed nested records and strict reference paths. Alternative valid plans can fail. It evaluates recorded behavior only. Keep raw traces outside version control and remove identifiers before sharing.
+Use independent tasks. Repeated traces of one prompt require grouped resampling. This implementation assumes well-formed nested records and strict reference paths. Alternative valid plans can fail. The grader compares the supplied traces and exact reference values. Keep raw traces outside version control and remove identifiers before sharing.

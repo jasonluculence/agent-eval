@@ -1,19 +1,21 @@
 """Trace comparison and reviewer decisions. One immutable input set per run."""
 
-import hashlib, json, os, sqlite3
-from datetime import datetime, timezone
+import hashlib
+import json
+import os
+import sqlite3
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from pathlib import Path
+from uuid import uuid4
+
 from fastapi import HTTPException
-from pydantic import BaseModel, Field, ConfigDict
-from base import app, ROOT
+from pydantic import BaseModel, ConfigDict, Field
+
+from base import app
 from evaluate import compare
-
-
-class Call(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    tool: str = Field(min_length=1, max_length=100)
-    args: dict
+from live import Call, endpoints, execute
+from live import Reply as Trace
 
 
 class Task(BaseModel):
@@ -24,11 +26,14 @@ class Task(BaseModel):
     answer: str
 
 
-class Trace(BaseModel):
+class LiveTask(Task):
+    prompt: str = Field(min_length=1, max_length=8000, pattern=r"\S")
+
+
+class Capture(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    id: str = Field(min_length=1, max_length=120)
-    calls: list[Call] = Field(max_length=100)
-    answer: str
+    name: str = Field(min_length=1, max_length=80, pattern=r"\S")
+    tasks: list[LiveTask] = Field(min_length=1, max_length=25)
 
 
 class Batch(BaseModel):
@@ -80,15 +85,24 @@ def by_id(rows):
     return index
 
 
-def store(batch):
-    t, a, b = map(by_id, (batch.tasks, batch.baseline, batch.candidate))
+def validate_manifest(tasks):
+    t = by_id(tasks)
+    json.dumps(t, allow_nan=False)
     if any(
         call["tool"] not in task["allowed"]
         for task in t.values()
         for call in task["expected"]
     ):
         raise ValueError("Manifest requires a disallowed tool")
+    return t
+
+
+def store(batch, capture=None):
+    t = validate_manifest(batch.tasks)
+    a, b = map(by_id, (batch.baseline, batch.candidate))
     body = dict(name=batch.name, tasks=t, baseline=a, candidate=b)
+    if capture:
+        body["capture"] = capture
     key = hashlib.sha256(
         json.dumps(body, sort_keys=True, allow_nan=False).encode()
     ).hexdigest()
@@ -109,22 +123,32 @@ def runs():
     with database() as q:
         return [
             dict(id=k, name=n, created=c)
-            for k, n, c in q("SELECT id,name,created FROM runs ORDER BY created DESC")
+            for k, n, c in q(
+                "SELECT id,name,created FROM runs WHERE id<>? ORDER BY created DESC",
+                (LEGACY_DEMO_ID,),
+            )
         ]
 
 
-@app.post("/api/demo")
-def demo():
-    def read(name):
-        return list(map(json.loads, (ROOT / name).read_text().splitlines()))
+# Hide the exact run formerly seeded automatically. Preserve its reviews by ID.
+LEGACY_DEMO_ID = "7d1b8a6727208210584725198db2b43675a0e7c9d695693da262728c12c1977f"
 
-    return store(
-        Batch(
-            name="Tool ordering · sample",
-            tasks=read("tasks.jsonl"),
-            baseline=read("base.jsonl"),
-            candidate=read("new.jsonl"),
-        )
+
+@app.get("/api/agents")
+def configured():
+    return {"configured": bool(endpoints())}
+
+
+@app.post("/api/live")
+async def capture_run(data: Capture):
+    from starlette.concurrency import run_in_threadpool
+
+    validate_manifest(data.tasks)
+    started = datetime.now(timezone.utc).isoformat()
+    rows, timings = await execute(data.tasks)
+    batch = Batch(name=data.name, tasks=data.tasks, **rows)
+    return await run_in_threadpool(
+        store, batch, dict(execution=str(uuid4()), started=started, latency_ms=timings)
     )
 
 
@@ -136,14 +160,14 @@ def create(batch: Batch):
 @app.get("/api/runs/{key}")
 def get(key: str):
     with database() as q:
-        row = q("SELECT body FROM runs WHERE id=?", (key,)).fetchone()
+        row = q("SELECT body,created FROM runs WHERE id=?", (key,)).fetchone()
         if not row:
             raise HTTPException(404, "Unknown run")
         reviews = {
             task: json.loads(body)
             for task, body in q("SELECT task,body FROM reviews WHERE run=?", (key,))
         }
-        return dict(id=key, **json.loads(row[0]), reviews=reviews)
+        return dict(id=key, created=row[1], **json.loads(row[0]), reviews=reviews)
 
 
 @app.post("/api/runs/{key}/reviews")
