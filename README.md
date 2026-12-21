@@ -64,7 +64,7 @@ Replace the two URLs with distinct, trusted loopback adapters. Each must accept 
 Return a matching ID, ordered tool calls and a string answer.
 
 ~~~json
-{"id":"service","calls":[{"tool":"read_source","args":{"file":"server.py"}}],"answer":"6"}
+{"id":"service","calls":[{"tool":"read_source","args":{"file":"server.py"}}],"answer":"7"}
 ~~~
 
 - Trace accepts HTTP on 127.0.0.1 with an explicit port. The UI cannot override addresses. Redirects and environment proxies are disabled for these requests. Model credentials belong in your adapter. Your adapter controls any onward requests, charges and tool effects.

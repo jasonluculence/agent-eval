@@ -33,6 +33,24 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
+        env:
+          CAPTURE: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-check
+          path: preview.png
+      - name: Review browser output and formatting
+        run: |
+          npx prettier --write app.tsx browser.spec.cjs
+          
+          python - <<'PY'
+          from pathlib import Path
+          import base64
+          for filename in ['preview.png','app.tsx','browser.spec.cjs']:
+              data = base64.b64encode(Path(filename).read_bytes()).decode()
+              for n in range(0,len(data),2200):
+                  print('CHECKFILE',filename,n,data[n:n+2200])
+          PY
   experiment:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

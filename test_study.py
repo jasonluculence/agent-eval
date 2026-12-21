@@ -15,3 +15,9 @@ class Study(unittest.TestCase):
         report=compare(tasks,a,b)
         report.pop("errors_by_id")
         self.assertEqual(report,saved["summary"])
+
+    def test_route_references_match_current_source(self):
+        from route_check import routes
+        for task in load(Path("routes.jsonl")).values():
+            source=Path(task["prompt"]).read_text()
+            self.assertEqual(str(routes(source)),task["answer"])
