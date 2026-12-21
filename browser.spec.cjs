@@ -33,3 +33,15 @@ test("empty workspace, live capture, review, reload and import", async ({
   await expect(page.getByText("tool_order")).toBeVisible();
   await expect(page.getByText(/Imported traces/)).toBeVisible();
 });
+
+test("reopen the measured routing study and view matching history",async({page})=>{
+  await page.goto("/");
+  await page.getByText("Import traces").click();
+  await page.getByLabel("Run name").fill("Routing study");
+  for(const name of ["tasks","baseline","candidate"])
+    await page.locator("input[name="+name+"]").setInputFiles("results/"+name+".jsonl");
+  await page.getByRole("button",{name:"Compare",exact:true}).click();
+  await expect(page.getByText(/120 tasks/)).toBeVisible();
+  await page.getByText(/Same task manifest · 1 recent/).click();
+  await expect(page.getByText(/19.2% pass · 5 regressions/)).toBeVisible();
+});
