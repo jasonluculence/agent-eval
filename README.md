@@ -8,6 +8,24 @@ A new workspace starts empty. **Live run** executes two configured HTTP adapters
 
 The screenshot shows a real local run of the two source inspection programs below. Timing includes HTTP overhead. These programs use Python parsing, not a language model. The two checks verify integration and do not establish a model benchmark.
 
+## Does describing the tools improve routing?
+
+I tested a six-way support router using SmolLM2-135M-Instruct on CPU. The baseline showed tool names. The candidate added a short description to each name. The model picked the highest scoring next token among A through F. The harness supplied the reference ID as an argument after selection. This measures constrained classification only. No external tools were executed.
+
+| Measure | Names | Names and descriptions |
+|---|---:|---:|
+| Correct routes | 20 / 120 | 23 / 120 |
+| Accuracy | 16.7% | 19.2% |
+| Times the first option was chosen | 116 | 73 |
+
+Eight cases improved and five regressed. The strict gate would block the change. The biggest finding was concentration on the first option. The candidate never chose invoice, refund or calendar. Before using this router I would rotate the menu order, test independent requests and compare against a stronger model.
+
+The 120 inputs cover six intents, five phrasings per intent and four reference IDs. This is a balanced synthetic suite with repeated wording. Treat the task-level bootstrap and McNemar statistics as descriptive only. They do not establish an improvement. The exact inputs, predictions and CPU environment are in [routing.json](results/routing.json) from [the measurement run](https://github.com/jasonluculence/agent-eval/actions/runs/50867890859).
+
+Import [tasks](results/tasks.jsonl), [baseline](results/baseline.jsonl) and [candidate](results/candidate.jsonl) to inspect the failures. To reproduce the score, run `python evaluate.py results/tasks.jsonl results/baseline.jsonl results/candidate.jsonl`. Use the manual Checks workflow to repeat model inference at the recorded revision. Push and pull request checks replay the saved predictions offline.
+
+Open **Same task manifest** to compare the latest 20 runs with identical normalized reference records. Each regression count uses that run's own baseline. The first history request indexes existing reports. Tool descriptions, model versions and decoding settings belong in the run name or experiment notes. Identical references alone cannot guarantee equivalent conditions.
+
 ## Run locally
 
 Use Python 3.14 and Node 24. Run these commands from the repository root in an activated virtual environment.
@@ -46,7 +64,7 @@ Replace the two URLs with distinct, trusted loopback adapters. Each must accept 
 Return a matching ID, ordered tool calls and a string answer.
 
 ~~~json
-{"id":"service","calls":[{"tool":"read_source","args":{"file":"server.py"}}],"answer":"6"}
+{"id":"service","calls":[{"tool":"read_source","args":{"file":"server.py"}}],"answer":"7"}
 ~~~
 
 - Trace accepts HTTP on 127.0.0.1 with an explicit port. The UI cannot override addresses. Redirects and environment proxies are disabled for these requests. Model credentials belong in your adapter. Your adapter controls any onward requests, charges and tool effects.

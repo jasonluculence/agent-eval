@@ -67,3 +67,18 @@ class Api(unittest.TestCase):
             ).status_code,
             400,
         )
+
+
+    def test_trend_matches_references(self):
+        import copy
+        other=copy.deepcopy(self.batch)
+        other["name"]="Unchanged control"
+        other["candidate"]=other["baseline"]
+        key=self.client.post("/api/runs",json=other).json()
+        other["tasks"][0]["answer"]="different reference"
+        altered=self.client.post("/api/runs",json=other).json()
+        data=self.client.get(self.url+"/trend").json()
+        self.assertIn(self.key,[r["id"] for r in data])
+        self.assertIn(key,[r["id"] for r in data])
+        self.assertNotIn(altered,[r["id"] for r in data])
+        self.assertEqual(data,self.client.get(self.url+"/trend").json())

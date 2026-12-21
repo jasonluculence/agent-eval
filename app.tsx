@@ -38,6 +38,53 @@ type Run = {
   };
 };
 const pct = (x: number) => +(x * 100).toFixed(1) + "%";
+type Entry = {
+  id: string;
+  name: string;
+  created: string;
+  candidate: number;
+  regressions: number;
+};
+function Trends({ id, load }: { id: string; load: (key: string) => void }) {
+  const [items, show] = state<Entry[]>([]);
+  const [error, fail] = state(false);
+  useEffect(() => {
+    let current = true;
+    api<Entry[]>("runs/" + id + "/trend")
+      .then((values) => {
+        if (current) show(values);
+      })
+      .catch(() => {
+        if (current) fail(true);
+      });
+    return () => {
+      current = false;
+    };
+  }, [id]);
+  return (
+    <details className="box">
+      <summary style={{ cursor: "pointer" }}>
+        Same task manifest · {items.length} recent runs
+      </summary>
+      <p>
+        Compare candidate pass rates on the same references. Regression counts
+        are relative to each run’s own baseline.
+      </p>
+      {error && <p role="alert">Could not retrieve comparison history.</p>}
+      {items.map((point) => (
+        <div key={point.id} className="row line">
+          <button disabled={id === point.id} onClick={() => load(point.id)}>
+            {point.name} · {point.id.slice(0, 6)}
+          </button>
+          <span>{new Date(point.created).toLocaleString()}</span>
+          <b className="end">
+            {pct(point.candidate)} pass · {point.regressions} regressions
+          </b>
+        </div>
+      ))}
+    </details>
+  );
+}
 function App() {
   const [live, mode] = state(false),
     [configured, ready] = state(false),
@@ -306,6 +353,7 @@ function App() {
               }
             />
           </div>
+          <Trends key={run.id} id={run.id} load={load} />
           <div
             className="split"
             style={{

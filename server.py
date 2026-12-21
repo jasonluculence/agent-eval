@@ -73,6 +73,10 @@ def database():
             query(
                 "CREATE TABLE IF NOT EXISTS reviews (run TEXT REFERENCES runs(id), task TEXT, body TEXT, PRIMARY KEY(run,task))"
             )
+            query("""CREATE TABLE IF NOT EXISTS trend(
+                run TEXT PRIMARY KEY REFERENCES runs(id), manifest TEXT NOT NULL,
+                candidate REAL NOT NULL, regressions INTEGER NOT NULL)""")
+            query("CREATE INDEX IF NOT EXISTS by_manifest ON trend(manifest)")
             yield query
     finally:
         db.close()
@@ -180,3 +184,31 @@ def review(key: str, note: Note):
             (key, note.task, note.model_dump_json()),
         )
     return get(key)
+
+
+def fingerprint(tasks):
+    return hashlib.sha256(json.dumps(tasks, sort_keys=True).encode()).hexdigest()
+
+
+@app.get("/api/runs/{key}/trend")
+def trend(key: str):
+    """Index old and new immutable runs once, without rewriting their bodies."""
+    with database() as q:
+        if not q("SELECT 1 FROM runs WHERE id=?", (key,)).fetchone():
+            raise HTTPException(404, "Unknown run")
+        while True:
+            missing = q("""SELECT r.id,r.body FROM runs r
+                           LEFT JOIN trend t ON t.run=r.id WHERE t.run IS NULL LIMIT 20""").fetchall()
+            if not missing:
+                break
+            for run, raw in missing:
+                item = json.loads(raw)
+                metrics = item["report"]
+                q("""INSERT INTO trend VALUES(?,?,?,?) ON CONFLICT(run) DO NOTHING""",
+                  (run,fingerprint(item["tasks"]),metrics["pass_rate"]["candidate"],metrics["regressions"]))
+        return [dict(id=run, name=name, created=date, candidate=score, regressions=losses)
+                for run,name,date,score,losses in q("""
+                    SELECT r.id,r.name,r.created,t.candidate,t.regressions
+                    FROM trend t JOIN runs r ON t.run=r.id
+                    WHERE t.manifest=(SELECT manifest FROM trend WHERE run=?) AND r.id<>?
+                    ORDER BY r.created DESC, r.id DESC LIMIT 20""", (key,LEGACY_DEMO_ID))]
