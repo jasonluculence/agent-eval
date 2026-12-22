@@ -12,11 +12,11 @@ import transformers
 MODEL = "HuggingFaceTB/SmolLM2-135M-Instruct"
 
 
-def load_model():
+def load_model(model_id=MODEL, *, encoder=False):
     root = "https://huggingface.co/"
     revision = os.environ.get("MODEL_REVISION")
     if not revision:
-        response = requests.get(root + "api/models/" + MODEL, timeout=30)
+        response = requests.get(root + "api/models/" + model_id, timeout=30)
         response.raise_for_status()
         revision = response.json()["sha"]
     if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
@@ -26,7 +26,7 @@ def load_model():
     for name in ("config.json", "tokenizer.json", "tokenizer_config.json", "model.safetensors"):
         path = dest / name
         if not path.exists():
-            with requests.get(f"{root}{MODEL}/resolve/{revision}/{name}", stream=True, timeout=120) as r:
+            with requests.get(f"{root}{model_id}/resolve/{revision}/{name}", stream=True, timeout=120) as r:
                 r.raise_for_status()
                 partial = path.with_suffix(".part")
                 with partial.open("wb") as out:
@@ -35,10 +35,11 @@ def load_model():
                 partial.replace(path)
     torch.set_num_threads(1)
     tok = transformers.AutoTokenizer.from_pretrained(dest, local_files_only=True)
-    model = transformers.AutoModelForCausalLM.from_pretrained(
+    loader = transformers.AutoModel if encoder else transformers.AutoModelForCausalLM
+    model = loader.from_pretrained(
         dest, local_files_only=True, use_safetensors=True, attn_implementation="eager"
     ).eval()
-    system = dict(model=MODEL, revision=revision, threads_per_request=1,
+    system = dict(model=model_id, revision=revision, threads_per_request=1,
                   platform=platform.platform(), python=sys.version.split()[0],
                   torch=torch.__version__, transformers=transformers.__version__,
                   logical_cpus=os.cpu_count())
