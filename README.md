@@ -8,6 +8,32 @@ A new workspace starts empty. **Live run** executes two configured HTTP adapters
 
 The screenshot shows a real local run of the two source inspection programs below. Timing includes HTTP overhead. These programs use Python parsing, not a language model. The two checks verify integration and do not establish a model benchmark.
 
+## Routing without menu positions
+
+The [original rotation experiment](https://github.com/jasonluculence/jasonluculence/tree/independent-recheck-dec21/evidence) exposed how often the model picked the first letter. A second router embeds the request and each tool description independently using a pinned MiniLM encoder. It strips trailing reference tags and compares normalized embeddings using cosine similarity. It returns **review** for scores below 0.35 or a lead below 0.06. Those are heuristics, not calibrated probabilities. No action is executed.
+
+| Requests | Correct nearest | Correct after deferrals | Deferred | Wrong suggestions |
+|---|---:|---:|---:|---:|
+| Original 120 | 112 | 100 | 20 | 0 |
+| 30 additional in-scope | 26 | 18 | 11 | 1 |
+| 10 outside scope | — | — | 9 | 1 |
+
+The 120 cases reuse 30 phrasings with different IDs. The other 40 are newly authored probes. None of these are customer data. The additional mistakes were a lost sales slip and a subscription cancellation, both routed to refund. Keep consequential actions under human review. Each of six cyclic orderings produced the same ranking decision for every input. This tests the ranking function on cached independent scores. It does not improve the original language model itself.
+
+[Raw measurements](results/reliability.json) · [measurement job](https://github.com/jasonluculence/agent-eval/actions/runs/50982321629) · [source](https://github.com/jasonluculence/agent-eval/tree/bd75506ef25a85fc3cb73790d8183bf29c5f5bd7)
+
+### Try the two local policies
+
+Use a separate Python 3.11 environment for the adapter. The first start downloads the pinned public weights to .weights. Text stays on the machine. Keep requests within 256 tokens.
+
+~~~sh
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install transformers==4.56.2 requests==2.32.5 fastapi uvicorn httpx
+python -m uvicorn routing_adapter:app --host 127.0.0.1 --port 8962
+~~~
+
+In the Trace API environment set `TRACE_BASELINE=http://127.0.0.1:8962/nearest` and `TRACE_CANDIDATE=http://127.0.0.1:8962/guarded`. Restart the API, then use **Live run** for [part one](routing/challenge-1.jsonl) and [part two](routing/challenge-2.jsonl). A deferral on an in-scope task counts as a miss for exact accuracy. Out-of-scope requests expect review. Run `python semantic_study.py` to regenerate the score file and `python verify_adapter.py` to check all 320 responses against the recorded results.
+
 ## Does describing the tools improve routing?
 
 I tested a six-way support router using SmolLM2-135M-Instruct on CPU. The baseline showed tool names. The candidate added a short description to each name. The model picked the highest scoring next token among A through F. The harness supplied the reference ID as an argument after selection. This measures constrained classification only. No external tools were executed.

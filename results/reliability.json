@@ -1,0 +1,2897 @@
+{
+  "environment": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "threads_per_request": 1,
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.11.18",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.56.2",
+    "logical_cpus": 4,
+    "cpu": "Intel(R) Xeon(R) 6975P-C"
+  },
+  "minimum": 0.35,
+  "margin": 0.06,
+  "records": [
+    {
+      "id": "shipment-0-194",
+      "prompt": "Track package #194",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15014491975307465,
+        "invoice": 0.2577807903289795,
+        "refund": 0.18849268555641174,
+        "shipment": 0.5902854800224304,
+        "stock": 0.2717251479625702,
+        "ticket": 0.13797426223754883
+      },
+      "choice": "shipment",
+      "score": 0.5902854800224304,
+      "gap": 0.31856033205986023,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-0-AX32",
+      "prompt": "Track package #AX32",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15014491975307465,
+        "invoice": 0.2577807903289795,
+        "refund": 0.18849268555641174,
+        "shipment": 0.5902854800224304,
+        "stock": 0.2717251479625702,
+        "ticket": 0.13797426223754883
+      },
+      "choice": "shipment",
+      "score": 0.5902854800224304,
+      "gap": 0.31856033205986023,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-0-6105",
+      "prompt": "Track package #6105",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15014491975307465,
+        "invoice": 0.2577807903289795,
+        "refund": 0.18849268555641174,
+        "shipment": 0.5902854800224304,
+        "stock": 0.2717251479625702,
+        "ticket": 0.13797426223754883
+      },
+      "choice": "shipment",
+      "score": 0.5902854800224304,
+      "gap": 0.31856033205986023,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-0-Q47",
+      "prompt": "Track package #Q47",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15014491975307465,
+        "invoice": 0.2577807903289795,
+        "refund": 0.18849268555641174,
+        "shipment": 0.5902854800224304,
+        "stock": 0.2717251479625702,
+        "ticket": 0.13797426223754883
+      },
+      "choice": "shipment",
+      "score": 0.5902854800224304,
+      "gap": 0.31856033205986023,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-1-194",
+      "prompt": "Where is parcel #194",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": -0.04707422852516174,
+        "invoice": 0.15011656284332275,
+        "refund": 0.08640925586223602,
+        "shipment": 0.4190322458744049,
+        "stock": 0.126624196767807,
+        "ticket": 0.0031471028923988342
+      },
+      "choice": "shipment",
+      "score": 0.4190322458744049,
+      "gap": 0.26891568303108215,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-1-AX32",
+      "prompt": "Where is parcel #AX32",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": -0.04707422852516174,
+        "invoice": 0.15011656284332275,
+        "refund": 0.08640925586223602,
+        "shipment": 0.4190322458744049,
+        "stock": 0.126624196767807,
+        "ticket": 0.0031471028923988342
+      },
+      "choice": "shipment",
+      "score": 0.4190322458744049,
+      "gap": 0.26891568303108215,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-1-6105",
+      "prompt": "Where is parcel #6105",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": -0.04707422852516174,
+        "invoice": 0.15011656284332275,
+        "refund": 0.08640925586223602,
+        "shipment": 0.4190322458744049,
+        "stock": 0.126624196767807,
+        "ticket": 0.0031471028923988342
+      },
+      "choice": "shipment",
+      "score": 0.4190322458744049,
+      "gap": 0.26891568303108215,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-1-Q47",
+      "prompt": "Where is parcel #Q47",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": -0.04707422852516174,
+        "invoice": 0.15011656284332275,
+        "refund": 0.08640925586223602,
+        "shipment": 0.4190322458744049,
+        "stock": 0.126624196767807,
+        "ticket": 0.0031471028923988342
+      },
+      "choice": "shipment",
+      "score": 0.4190322458744049,
+      "gap": 0.26891568303108215,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-2-194",
+      "prompt": "When will order arrive #194",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.2827281951904297,
+        "invoice": 0.15441559255123138,
+        "refund": 0.11114910244941711,
+        "shipment": 0.3830901086330414,
+        "stock": 0.16955535113811493,
+        "ticket": 0.09040248394012451
+      },
+      "choice": "shipment",
+      "score": 0.3830901086330414,
+      "gap": 0.1003619134426117,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-2-AX32",
+      "prompt": "When will order arrive #AX32",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.2827281951904297,
+        "invoice": 0.15441559255123138,
+        "refund": 0.11114910244941711,
+        "shipment": 0.3830901086330414,
+        "stock": 0.16955535113811493,
+        "ticket": 0.09040248394012451
+      },
+      "choice": "shipment",
+      "score": 0.3830901086330414,
+      "gap": 0.1003619134426117,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-2-6105",
+      "prompt": "When will order arrive #6105",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.2827281951904297,
+        "invoice": 0.15441559255123138,
+        "refund": 0.11114910244941711,
+        "shipment": 0.3830901086330414,
+        "stock": 0.16955535113811493,
+        "ticket": 0.09040248394012451
+      },
+      "choice": "shipment",
+      "score": 0.3830901086330414,
+      "gap": 0.1003619134426117,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-2-Q47",
+      "prompt": "When will order arrive #Q47",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.2827281951904297,
+        "invoice": 0.15441559255123138,
+        "refund": 0.11114910244941711,
+        "shipment": 0.3830901086330414,
+        "stock": 0.16955535113811493,
+        "ticket": 0.09040248394012451
+      },
+      "choice": "shipment",
+      "score": 0.3830901086330414,
+      "gap": 0.1003619134426117,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-3-194",
+      "prompt": "Show delivery progress #194",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.21590042114257812,
+        "invoice": 0.22489388287067413,
+        "refund": 0.16343994438648224,
+        "shipment": 0.5420231223106384,
+        "stock": 0.31171634793281555,
+        "ticket": 0.16735109686851501
+      },
+      "choice": "shipment",
+      "score": 0.5420231223106384,
+      "gap": 0.23030677437782288,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-3-AX32",
+      "prompt": "Show delivery progress #AX32",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.21590042114257812,
+        "invoice": 0.22489388287067413,
+        "refund": 0.16343994438648224,
+        "shipment": 0.5420231223106384,
+        "stock": 0.31171634793281555,
+        "ticket": 0.16735109686851501
+      },
+      "choice": "shipment",
+      "score": 0.5420231223106384,
+      "gap": 0.23030677437782288,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-3-6105",
+      "prompt": "Show delivery progress #6105",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.21590042114257812,
+        "invoice": 0.22489388287067413,
+        "refund": 0.16343994438648224,
+        "shipment": 0.5420231223106384,
+        "stock": 0.31171634793281555,
+        "ticket": 0.16735109686851501
+      },
+      "choice": "shipment",
+      "score": 0.5420231223106384,
+      "gap": 0.23030677437782288,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-3-Q47",
+      "prompt": "Show delivery progress #Q47",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.21590042114257812,
+        "invoice": 0.22489388287067413,
+        "refund": 0.16343994438648224,
+        "shipment": 0.5420231223106384,
+        "stock": 0.31171634793281555,
+        "ticket": 0.16735109686851501
+      },
+      "choice": "shipment",
+      "score": 0.5420231223106384,
+      "gap": 0.23030677437782288,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-4-194",
+      "prompt": "Find the courier for #194",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.149254709482193,
+        "invoice": 0.2549833059310913,
+        "refund": 0.11464229971170425,
+        "shipment": 0.4945886731147766,
+        "stock": 0.21446768939495087,
+        "ticket": 0.09821559488773346
+      },
+      "choice": "shipment",
+      "score": 0.4945886731147766,
+      "gap": 0.2396053671836853,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-4-AX32",
+      "prompt": "Find the courier for #AX32",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.149254709482193,
+        "invoice": 0.2549833059310913,
+        "refund": 0.11464229971170425,
+        "shipment": 0.4945886731147766,
+        "stock": 0.21446768939495087,
+        "ticket": 0.09821559488773346
+      },
+      "choice": "shipment",
+      "score": 0.4945886731147766,
+      "gap": 0.2396053671836853,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-4-6105",
+      "prompt": "Find the courier for #6105",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.149254709482193,
+        "invoice": 0.2549833059310913,
+        "refund": 0.11464229971170425,
+        "shipment": 0.4945886731147766,
+        "stock": 0.21446768939495087,
+        "ticket": 0.09821559488773346
+      },
+      "choice": "shipment",
+      "score": 0.4945886731147766,
+      "gap": 0.2396053671836853,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-4-Q47",
+      "prompt": "Find the courier for #Q47",
+      "target": "shipment",
+      "group": "original",
+      "scores": {
+        "calendar": 0.149254709482193,
+        "invoice": 0.2549833059310913,
+        "refund": 0.11464229971170425,
+        "shipment": 0.4945886731147766,
+        "stock": 0.21446768939495087,
+        "ticket": 0.09821559488773346
+      },
+      "choice": "shipment",
+      "score": 0.4945886731147766,
+      "gap": 0.2396053671836853,
+      "route": "shipment"
+    },
+    {
+      "id": "invoice-0-194",
+      "prompt": "Download the receipt for #194",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1546427309513092,
+        "invoice": 0.552487850189209,
+        "refund": 0.47452589869499207,
+        "shipment": 0.4012815058231354,
+        "stock": 0.24672472476959229,
+        "ticket": 0.2834014594554901
+      },
+      "choice": "invoice",
+      "score": 0.552487850189209,
+      "gap": 0.07796195149421692,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-0-AX32",
+      "prompt": "Download the receipt for #AX32",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1546427309513092,
+        "invoice": 0.552487850189209,
+        "refund": 0.47452589869499207,
+        "shipment": 0.4012815058231354,
+        "stock": 0.24672472476959229,
+        "ticket": 0.2834014594554901
+      },
+      "choice": "invoice",
+      "score": 0.552487850189209,
+      "gap": 0.07796195149421692,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-0-6105",
+      "prompt": "Download the receipt for #6105",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1546427309513092,
+        "invoice": 0.552487850189209,
+        "refund": 0.47452589869499207,
+        "shipment": 0.4012815058231354,
+        "stock": 0.24672472476959229,
+        "ticket": 0.2834014594554901
+      },
+      "choice": "invoice",
+      "score": 0.552487850189209,
+      "gap": 0.07796195149421692,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-0-Q47",
+      "prompt": "Download the receipt for #Q47",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1546427309513092,
+        "invoice": 0.552487850189209,
+        "refund": 0.47452589869499207,
+        "shipment": 0.4012815058231354,
+        "stock": 0.24672472476959229,
+        "ticket": 0.2834014594554901
+      },
+      "choice": "invoice",
+      "score": 0.552487850189209,
+      "gap": 0.07796195149421692,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-1-194",
+      "prompt": "Show me my bill #194",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.08660221844911575,
+        "invoice": 0.38848820328712463,
+        "refund": 0.214134082198143,
+        "shipment": 0.0863441750407219,
+        "stock": 0.022677898406982422,
+        "ticket": 0.1318255066871643
+      },
+      "choice": "invoice",
+      "score": 0.38848820328712463,
+      "gap": 0.17435412108898163,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-1-AX32",
+      "prompt": "Show me my bill #AX32",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.08660221844911575,
+        "invoice": 0.38848820328712463,
+        "refund": 0.214134082198143,
+        "shipment": 0.0863441750407219,
+        "stock": 0.022677898406982422,
+        "ticket": 0.1318255066871643
+      },
+      "choice": "invoice",
+      "score": 0.38848820328712463,
+      "gap": 0.17435412108898163,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-1-6105",
+      "prompt": "Show me my bill #6105",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.08660221844911575,
+        "invoice": 0.38848820328712463,
+        "refund": 0.214134082198143,
+        "shipment": 0.0863441750407219,
+        "stock": 0.022677898406982422,
+        "ticket": 0.1318255066871643
+      },
+      "choice": "invoice",
+      "score": 0.38848820328712463,
+      "gap": 0.17435412108898163,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-1-Q47",
+      "prompt": "Show me my bill #Q47",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.08660221844911575,
+        "invoice": 0.38848820328712463,
+        "refund": 0.214134082198143,
+        "shipment": 0.0863441750407219,
+        "stock": 0.022677898406982422,
+        "ticket": 0.1318255066871643
+      },
+      "choice": "invoice",
+      "score": 0.38848820328712463,
+      "gap": 0.17435412108898163,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-2-194",
+      "prompt": "I need a tax invoice #194",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.058041512966156006,
+        "invoice": 0.5929549336433411,
+        "refund": 0.31982526183128357,
+        "shipment": 0.18874359130859375,
+        "stock": 0.15683475136756897,
+        "ticket": 0.11495136469602585
+      },
+      "choice": "invoice",
+      "score": 0.5929549336433411,
+      "gap": 0.2731296718120575,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-2-AX32",
+      "prompt": "I need a tax invoice #AX32",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.058041512966156006,
+        "invoice": 0.5929549336433411,
+        "refund": 0.31982526183128357,
+        "shipment": 0.18874359130859375,
+        "stock": 0.15683475136756897,
+        "ticket": 0.11495136469602585
+      },
+      "choice": "invoice",
+      "score": 0.5929549336433411,
+      "gap": 0.2731296718120575,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-2-6105",
+      "prompt": "I need a tax invoice #6105",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.058041512966156006,
+        "invoice": 0.5929549336433411,
+        "refund": 0.31982526183128357,
+        "shipment": 0.18874359130859375,
+        "stock": 0.15683475136756897,
+        "ticket": 0.11495136469602585
+      },
+      "choice": "invoice",
+      "score": 0.5929549336433411,
+      "gap": 0.2731296718120575,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-2-Q47",
+      "prompt": "I need a tax invoice #Q47",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.058041512966156006,
+        "invoice": 0.5929549336433411,
+        "refund": 0.31982526183128357,
+        "shipment": 0.18874359130859375,
+        "stock": 0.15683475136756897,
+        "ticket": 0.11495136469602585
+      },
+      "choice": "invoice",
+      "score": 0.5929549336433411,
+      "gap": 0.2731296718120575,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-3-194",
+      "prompt": "Get payment record #194",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.07707373052835464,
+        "invoice": 0.5621755719184875,
+        "refund": 0.2976541221141815,
+        "shipment": 0.1748935878276825,
+        "stock": 0.05572967231273651,
+        "ticket": 0.18229463696479797
+      },
+      "choice": "invoice",
+      "score": 0.5621755719184875,
+      "gap": 0.26452144980430603,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-3-AX32",
+      "prompt": "Get payment record #AX32",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.07707373052835464,
+        "invoice": 0.5621755719184875,
+        "refund": 0.2976541221141815,
+        "shipment": 0.1748935878276825,
+        "stock": 0.05572967231273651,
+        "ticket": 0.18229463696479797
+      },
+      "choice": "invoice",
+      "score": 0.5621755719184875,
+      "gap": 0.26452144980430603,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-3-6105",
+      "prompt": "Get payment record #6105",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.07707373052835464,
+        "invoice": 0.5621755719184875,
+        "refund": 0.2976541221141815,
+        "shipment": 0.1748935878276825,
+        "stock": 0.05572967231273651,
+        "ticket": 0.18229463696479797
+      },
+      "choice": "invoice",
+      "score": 0.5621755719184875,
+      "gap": 0.26452144980430603,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-3-Q47",
+      "prompt": "Get payment record #Q47",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.07707373052835464,
+        "invoice": 0.5621755719184875,
+        "refund": 0.2976541221141815,
+        "shipment": 0.1748935878276825,
+        "stock": 0.05572967231273651,
+        "ticket": 0.18229463696479797
+      },
+      "choice": "invoice",
+      "score": 0.5621755719184875,
+      "gap": 0.26452144980430603,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-4-194",
+      "prompt": "Find the purchase receipt #194",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.061120159924030304,
+        "invoice": 0.5759168863296509,
+        "refund": 0.49405089020729065,
+        "shipment": 0.4192105233669281,
+        "stock": 0.34640800952911377,
+        "ticket": 0.24011075496673584
+      },
+      "choice": "invoice",
+      "score": 0.5759168863296509,
+      "gap": 0.08186599612236023,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-4-AX32",
+      "prompt": "Find the purchase receipt #AX32",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.061120159924030304,
+        "invoice": 0.5759168863296509,
+        "refund": 0.49405089020729065,
+        "shipment": 0.4192105233669281,
+        "stock": 0.34640800952911377,
+        "ticket": 0.24011075496673584
+      },
+      "choice": "invoice",
+      "score": 0.5759168863296509,
+      "gap": 0.08186599612236023,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-4-6105",
+      "prompt": "Find the purchase receipt #6105",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.061120159924030304,
+        "invoice": 0.5759168863296509,
+        "refund": 0.49405089020729065,
+        "shipment": 0.4192105233669281,
+        "stock": 0.34640800952911377,
+        "ticket": 0.24011075496673584
+      },
+      "choice": "invoice",
+      "score": 0.5759168863296509,
+      "gap": 0.08186599612236023,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-4-Q47",
+      "prompt": "Find the purchase receipt #Q47",
+      "target": "invoice",
+      "group": "original",
+      "scores": {
+        "calendar": 0.061120159924030304,
+        "invoice": 0.5759168863296509,
+        "refund": 0.49405089020729065,
+        "shipment": 0.4192105233669281,
+        "stock": 0.34640800952911377,
+        "ticket": 0.24011075496673584
+      },
+      "choice": "invoice",
+      "score": 0.5759168863296509,
+      "gap": 0.08186599612236023,
+      "route": "invoice"
+    },
+    {
+      "id": "refund-0-194",
+      "prompt": "Refund this purchase #194",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.19213895499706268,
+        "invoice": 0.2606689929962158,
+        "refund": 0.7015945911407471,
+        "shipment": 0.1952512413263321,
+        "stock": 0.19266988337039948,
+        "ticket": 0.3788245916366577
+      },
+      "choice": "refund",
+      "score": 0.7015945911407471,
+      "gap": 0.32276999950408936,
+      "route": "refund"
+    },
+    {
+      "id": "refund-0-AX32",
+      "prompt": "Refund this purchase #AX32",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.19213895499706268,
+        "invoice": 0.2606689929962158,
+        "refund": 0.7015945911407471,
+        "shipment": 0.1952512413263321,
+        "stock": 0.19266988337039948,
+        "ticket": 0.3788245916366577
+      },
+      "choice": "refund",
+      "score": 0.7015945911407471,
+      "gap": 0.32276999950408936,
+      "route": "refund"
+    },
+    {
+      "id": "refund-0-6105",
+      "prompt": "Refund this purchase #6105",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.19213895499706268,
+        "invoice": 0.2606689929962158,
+        "refund": 0.7015945911407471,
+        "shipment": 0.1952512413263321,
+        "stock": 0.19266988337039948,
+        "ticket": 0.3788245916366577
+      },
+      "choice": "refund",
+      "score": 0.7015945911407471,
+      "gap": 0.32276999950408936,
+      "route": "refund"
+    },
+    {
+      "id": "refund-0-Q47",
+      "prompt": "Refund this purchase #Q47",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.19213895499706268,
+        "invoice": 0.2606689929962158,
+        "refund": 0.7015945911407471,
+        "shipment": 0.1952512413263321,
+        "stock": 0.19266988337039948,
+        "ticket": 0.3788245916366577
+      },
+      "choice": "refund",
+      "score": 0.7015945911407471,
+      "gap": 0.32276999950408936,
+      "route": "refund"
+    },
+    {
+      "id": "refund-1-194",
+      "prompt": "I want my money back #194",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.18163710832595825,
+        "invoice": 0.23556655645370483,
+        "refund": 0.587716817855835,
+        "shipment": 0.03570198640227318,
+        "stock": 0.06091628223657608,
+        "ticket": 0.4045533239841461
+      },
+      "choice": "refund",
+      "score": 0.587716817855835,
+      "gap": 0.18316349387168884,
+      "route": "refund"
+    },
+    {
+      "id": "refund-1-AX32",
+      "prompt": "I want my money back #AX32",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.18163710832595825,
+        "invoice": 0.23556655645370483,
+        "refund": 0.587716817855835,
+        "shipment": 0.03570198640227318,
+        "stock": 0.06091628223657608,
+        "ticket": 0.4045533239841461
+      },
+      "choice": "refund",
+      "score": 0.587716817855835,
+      "gap": 0.18316349387168884,
+      "route": "refund"
+    },
+    {
+      "id": "refund-1-6105",
+      "prompt": "I want my money back #6105",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.18163710832595825,
+        "invoice": 0.23556655645370483,
+        "refund": 0.587716817855835,
+        "shipment": 0.03570198640227318,
+        "stock": 0.06091628223657608,
+        "ticket": 0.4045533239841461
+      },
+      "choice": "refund",
+      "score": 0.587716817855835,
+      "gap": 0.18316349387168884,
+      "route": "refund"
+    },
+    {
+      "id": "refund-1-Q47",
+      "prompt": "I want my money back #Q47",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.18163710832595825,
+        "invoice": 0.23556655645370483,
+        "refund": 0.587716817855835,
+        "shipment": 0.03570198640227318,
+        "stock": 0.06091628223657608,
+        "ticket": 0.4045533239841461
+      },
+      "choice": "refund",
+      "score": 0.587716817855835,
+      "gap": 0.18316349387168884,
+      "route": "refund"
+    },
+    {
+      "id": "refund-2-194",
+      "prompt": "Reverse payment #194",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.11201856285333633,
+        "invoice": 0.408535897731781,
+        "refund": 0.40626657009124756,
+        "shipment": 0.1319555640220642,
+        "stock": 0.04284333065152168,
+        "ticket": 0.18583343923091888
+      },
+      "choice": "invoice",
+      "score": 0.408535897731781,
+      "gap": 0.0022693276405334473,
+      "route": "review"
+    },
+    {
+      "id": "refund-2-AX32",
+      "prompt": "Reverse payment #AX32",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.11201856285333633,
+        "invoice": 0.408535897731781,
+        "refund": 0.40626657009124756,
+        "shipment": 0.1319555640220642,
+        "stock": 0.04284333065152168,
+        "ticket": 0.18583343923091888
+      },
+      "choice": "invoice",
+      "score": 0.408535897731781,
+      "gap": 0.0022693276405334473,
+      "route": "review"
+    },
+    {
+      "id": "refund-2-6105",
+      "prompt": "Reverse payment #6105",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.11201856285333633,
+        "invoice": 0.408535897731781,
+        "refund": 0.40626657009124756,
+        "shipment": 0.1319555640220642,
+        "stock": 0.04284333065152168,
+        "ticket": 0.18583343923091888
+      },
+      "choice": "invoice",
+      "score": 0.408535897731781,
+      "gap": 0.0022693276405334473,
+      "route": "review"
+    },
+    {
+      "id": "refund-2-Q47",
+      "prompt": "Reverse payment #Q47",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.11201856285333633,
+        "invoice": 0.408535897731781,
+        "refund": 0.40626657009124756,
+        "shipment": 0.1319555640220642,
+        "stock": 0.04284333065152168,
+        "ticket": 0.18583343923091888
+      },
+      "choice": "invoice",
+      "score": 0.408535897731781,
+      "gap": 0.0022693276405334473,
+      "route": "review"
+    },
+    {
+      "id": "refund-3-194",
+      "prompt": "Reimburse me for #194",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.23129890859127045,
+        "invoice": 0.26593276858329773,
+        "refund": 0.567133903503418,
+        "shipment": 0.08503084629774094,
+        "stock": 0.006894211284816265,
+        "ticket": 0.35222384333610535
+      },
+      "choice": "refund",
+      "score": 0.567133903503418,
+      "gap": 0.21491006016731262,
+      "route": "refund"
+    },
+    {
+      "id": "refund-3-AX32",
+      "prompt": "Reimburse me for #AX32",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.23129890859127045,
+        "invoice": 0.26593276858329773,
+        "refund": 0.567133903503418,
+        "shipment": 0.08503084629774094,
+        "stock": 0.006894211284816265,
+        "ticket": 0.35222384333610535
+      },
+      "choice": "refund",
+      "score": 0.567133903503418,
+      "gap": 0.21491006016731262,
+      "route": "refund"
+    },
+    {
+      "id": "refund-3-6105",
+      "prompt": "Reimburse me for #6105",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.23129890859127045,
+        "invoice": 0.26593276858329773,
+        "refund": 0.567133903503418,
+        "shipment": 0.08503084629774094,
+        "stock": 0.006894211284816265,
+        "ticket": 0.35222384333610535
+      },
+      "choice": "refund",
+      "score": 0.567133903503418,
+      "gap": 0.21491006016731262,
+      "route": "refund"
+    },
+    {
+      "id": "refund-3-Q47",
+      "prompt": "Reimburse me for #Q47",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.23129890859127045,
+        "invoice": 0.26593276858329773,
+        "refund": 0.567133903503418,
+        "shipment": 0.08503084629774094,
+        "stock": 0.006894211284816265,
+        "ticket": 0.35222384333610535
+      },
+      "choice": "refund",
+      "score": 0.567133903503418,
+      "gap": 0.21491006016731262,
+      "route": "refund"
+    },
+    {
+      "id": "refund-4-194",
+      "prompt": "Issue a credit for #194",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.12755607068538666,
+        "invoice": 0.2492525428533554,
+        "refund": 0.3254569470882416,
+        "shipment": 0.08609763532876968,
+        "stock": 0.050066087394952774,
+        "ticket": 0.2453497350215912
+      },
+      "choice": "refund",
+      "score": 0.3254569470882416,
+      "gap": 0.07620440423488617,
+      "route": "review"
+    },
+    {
+      "id": "refund-4-AX32",
+      "prompt": "Issue a credit for #AX32",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.12755607068538666,
+        "invoice": 0.2492525428533554,
+        "refund": 0.3254569470882416,
+        "shipment": 0.08609763532876968,
+        "stock": 0.050066087394952774,
+        "ticket": 0.2453497350215912
+      },
+      "choice": "refund",
+      "score": 0.3254569470882416,
+      "gap": 0.07620440423488617,
+      "route": "review"
+    },
+    {
+      "id": "refund-4-6105",
+      "prompt": "Issue a credit for #6105",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.12755607068538666,
+        "invoice": 0.2492525428533554,
+        "refund": 0.3254569470882416,
+        "shipment": 0.08609763532876968,
+        "stock": 0.050066087394952774,
+        "ticket": 0.2453497350215912
+      },
+      "choice": "refund",
+      "score": 0.3254569470882416,
+      "gap": 0.07620440423488617,
+      "route": "review"
+    },
+    {
+      "id": "refund-4-Q47",
+      "prompt": "Issue a credit for #Q47",
+      "target": "refund",
+      "group": "original",
+      "scores": {
+        "calendar": 0.12755607068538666,
+        "invoice": 0.2492525428533554,
+        "refund": 0.3254569470882416,
+        "shipment": 0.08609763532876968,
+        "stock": 0.050066087394952774,
+        "ticket": 0.2453497350215912
+      },
+      "choice": "refund",
+      "score": 0.3254569470882416,
+      "gap": 0.07620440423488617,
+      "route": "review"
+    },
+    {
+      "id": "calendar-0-194",
+      "prompt": "Move appointment #194",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.6354782581329346,
+        "invoice": 0.10984158515930176,
+        "refund": 0.06979833543300629,
+        "shipment": 0.2245369702577591,
+        "stock": 0.01580590382218361,
+        "ticket": 0.2142675369977951
+      },
+      "choice": "calendar",
+      "score": 0.6354782581329346,
+      "gap": 0.4109412878751755,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-0-AX32",
+      "prompt": "Move appointment #AX32",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.6354782581329346,
+        "invoice": 0.10984158515930176,
+        "refund": 0.06979833543300629,
+        "shipment": 0.2245369702577591,
+        "stock": 0.01580590382218361,
+        "ticket": 0.2142675369977951
+      },
+      "choice": "calendar",
+      "score": 0.6354782581329346,
+      "gap": 0.4109412878751755,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-0-6105",
+      "prompt": "Move appointment #6105",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.6354782581329346,
+        "invoice": 0.10984158515930176,
+        "refund": 0.06979833543300629,
+        "shipment": 0.2245369702577591,
+        "stock": 0.01580590382218361,
+        "ticket": 0.2142675369977951
+      },
+      "choice": "calendar",
+      "score": 0.6354782581329346,
+      "gap": 0.4109412878751755,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-0-Q47",
+      "prompt": "Move appointment #Q47",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.6354782581329346,
+        "invoice": 0.10984158515930176,
+        "refund": 0.06979833543300629,
+        "shipment": 0.2245369702577591,
+        "stock": 0.01580590382218361,
+        "ticket": 0.2142675369977951
+      },
+      "choice": "calendar",
+      "score": 0.6354782581329346,
+      "gap": 0.4109412878751755,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-1-194",
+      "prompt": "Reschedule meeting #194",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.7763773798942566,
+        "invoice": 0.029581310227513313,
+        "refund": 0.20008322596549988,
+        "shipment": 0.1820327490568161,
+        "stock": 0.0357966385781765,
+        "ticket": 0.21088014543056488
+      },
+      "choice": "calendar",
+      "score": 0.7763773798942566,
+      "gap": 0.5654972344636917,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-1-AX32",
+      "prompt": "Reschedule meeting #AX32",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.7763773798942566,
+        "invoice": 0.029581310227513313,
+        "refund": 0.20008322596549988,
+        "shipment": 0.1820327490568161,
+        "stock": 0.0357966385781765,
+        "ticket": 0.21088014543056488
+      },
+      "choice": "calendar",
+      "score": 0.7763773798942566,
+      "gap": 0.5654972344636917,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-1-6105",
+      "prompt": "Reschedule meeting #6105",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.7763773798942566,
+        "invoice": 0.029581310227513313,
+        "refund": 0.20008322596549988,
+        "shipment": 0.1820327490568161,
+        "stock": 0.0357966385781765,
+        "ticket": 0.21088014543056488
+      },
+      "choice": "calendar",
+      "score": 0.7763773798942566,
+      "gap": 0.5654972344636917,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-1-Q47",
+      "prompt": "Reschedule meeting #Q47",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.7763773798942566,
+        "invoice": 0.029581310227513313,
+        "refund": 0.20008322596549988,
+        "shipment": 0.1820327490568161,
+        "stock": 0.0357966385781765,
+        "ticket": 0.21088014543056488
+      },
+      "choice": "calendar",
+      "score": 0.7763773798942566,
+      "gap": 0.5654972344636917,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-2-194",
+      "prompt": "Change booking date #194",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.5860775113105774,
+        "invoice": 0.014013153500854969,
+        "refund": 0.1980971097946167,
+        "shipment": 0.24480865895748138,
+        "stock": 0.09230640530586243,
+        "ticket": 0.1605910211801529
+      },
+      "choice": "calendar",
+      "score": 0.5860775113105774,
+      "gap": 0.341268852353096,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-2-AX32",
+      "prompt": "Change booking date #AX32",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.5860775113105774,
+        "invoice": 0.014013153500854969,
+        "refund": 0.1980971097946167,
+        "shipment": 0.24480865895748138,
+        "stock": 0.09230640530586243,
+        "ticket": 0.1605910211801529
+      },
+      "choice": "calendar",
+      "score": 0.5860775113105774,
+      "gap": 0.341268852353096,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-2-6105",
+      "prompt": "Change booking date #6105",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.5860775113105774,
+        "invoice": 0.014013153500854969,
+        "refund": 0.1980971097946167,
+        "shipment": 0.24480865895748138,
+        "stock": 0.09230640530586243,
+        "ticket": 0.1605910211801529
+      },
+      "choice": "calendar",
+      "score": 0.5860775113105774,
+      "gap": 0.341268852353096,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-2-Q47",
+      "prompt": "Change booking date #Q47",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.5860775113105774,
+        "invoice": 0.014013153500854969,
+        "refund": 0.1980971097946167,
+        "shipment": 0.24480865895748138,
+        "stock": 0.09230640530586243,
+        "ticket": 0.1605910211801529
+      },
+      "choice": "calendar",
+      "score": 0.5860775113105774,
+      "gap": 0.341268852353096,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-3-194",
+      "prompt": "Pick a different time for #194",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.4759393632411957,
+        "invoice": -0.07337725907564163,
+        "refund": 0.01825723424553871,
+        "shipment": 0.12743785977363586,
+        "stock": 0.026792027056217194,
+        "ticket": 0.04201542213559151
+      },
+      "choice": "calendar",
+      "score": 0.4759393632411957,
+      "gap": 0.3485015034675598,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-3-AX32",
+      "prompt": "Pick a different time for #AX32",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.4759393632411957,
+        "invoice": -0.07337725907564163,
+        "refund": 0.01825723424553871,
+        "shipment": 0.12743785977363586,
+        "stock": 0.026792027056217194,
+        "ticket": 0.04201542213559151
+      },
+      "choice": "calendar",
+      "score": 0.4759393632411957,
+      "gap": 0.3485015034675598,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-3-6105",
+      "prompt": "Pick a different time for #6105",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.4759393632411957,
+        "invoice": -0.07337725907564163,
+        "refund": 0.01825723424553871,
+        "shipment": 0.12743785977363586,
+        "stock": 0.026792027056217194,
+        "ticket": 0.04201542213559151
+      },
+      "choice": "calendar",
+      "score": 0.4759393632411957,
+      "gap": 0.3485015034675598,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-3-Q47",
+      "prompt": "Pick a different time for #Q47",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.4759393632411957,
+        "invoice": -0.07337725907564163,
+        "refund": 0.01825723424553871,
+        "shipment": 0.12743785977363586,
+        "stock": 0.026792027056217194,
+        "ticket": 0.04201542213559151
+      },
+      "choice": "calendar",
+      "score": 0.4759393632411957,
+      "gap": 0.3485015034675598,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-4-194",
+      "prompt": "Postpone reservation #194",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.6631672978401184,
+        "invoice": -0.008218704722821712,
+        "refund": 0.17006494104862213,
+        "shipment": 0.21135897934436798,
+        "stock": 0.10696417838335037,
+        "ticket": 0.20671893656253815
+      },
+      "choice": "calendar",
+      "score": 0.6631672978401184,
+      "gap": 0.4518083184957504,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-4-AX32",
+      "prompt": "Postpone reservation #AX32",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.6631672978401184,
+        "invoice": -0.008218704722821712,
+        "refund": 0.17006494104862213,
+        "shipment": 0.21135897934436798,
+        "stock": 0.10696417838335037,
+        "ticket": 0.20671893656253815
+      },
+      "choice": "calendar",
+      "score": 0.6631672978401184,
+      "gap": 0.4518083184957504,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-4-6105",
+      "prompt": "Postpone reservation #6105",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.6631672978401184,
+        "invoice": -0.008218704722821712,
+        "refund": 0.17006494104862213,
+        "shipment": 0.21135897934436798,
+        "stock": 0.10696417838335037,
+        "ticket": 0.20671893656253815
+      },
+      "choice": "calendar",
+      "score": 0.6631672978401184,
+      "gap": 0.4518083184957504,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-4-Q47",
+      "prompt": "Postpone reservation #Q47",
+      "target": "calendar",
+      "group": "original",
+      "scores": {
+        "calendar": 0.6631672978401184,
+        "invoice": -0.008218704722821712,
+        "refund": 0.17006494104862213,
+        "shipment": 0.21135897934436798,
+        "stock": 0.10696417838335037,
+        "ticket": 0.20671893656253815
+      },
+      "choice": "calendar",
+      "score": 0.6631672978401184,
+      "gap": 0.4518083184957504,
+      "route": "calendar"
+    },
+    {
+      "id": "ticket-0-194",
+      "prompt": "Check support request #194",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1419554352760315,
+        "invoice": 0.2430049479007721,
+        "refund": 0.3112717568874359,
+        "shipment": 0.28396719694137573,
+        "stock": 0.29837316274642944,
+        "ticket": 0.4496750235557556
+      },
+      "choice": "ticket",
+      "score": 0.4496750235557556,
+      "gap": 0.1384032666683197,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-0-AX32",
+      "prompt": "Check support request #AX32",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1419554352760315,
+        "invoice": 0.2430049479007721,
+        "refund": 0.3112717568874359,
+        "shipment": 0.28396719694137573,
+        "stock": 0.29837316274642944,
+        "ticket": 0.4496750235557556
+      },
+      "choice": "ticket",
+      "score": 0.4496750235557556,
+      "gap": 0.1384032666683197,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-0-6105",
+      "prompt": "Check support request #6105",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1419554352760315,
+        "invoice": 0.2430049479007721,
+        "refund": 0.3112717568874359,
+        "shipment": 0.28396719694137573,
+        "stock": 0.29837316274642944,
+        "ticket": 0.4496750235557556
+      },
+      "choice": "ticket",
+      "score": 0.4496750235557556,
+      "gap": 0.1384032666683197,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-0-Q47",
+      "prompt": "Check support request #Q47",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1419554352760315,
+        "invoice": 0.2430049479007721,
+        "refund": 0.3112717568874359,
+        "shipment": 0.28396719694137573,
+        "stock": 0.29837316274642944,
+        "ticket": 0.4496750235557556
+      },
+      "choice": "ticket",
+      "score": 0.4496750235557556,
+      "gap": 0.1384032666683197,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-1-194",
+      "prompt": "Show case activity #194",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.07620623707771301,
+        "invoice": 0.18128903210163116,
+        "refund": 0.09504878520965576,
+        "shipment": 0.16711533069610596,
+        "stock": 0.22335830330848694,
+        "ticket": 0.19239749014377594
+      },
+      "choice": "stock",
+      "score": 0.22335830330848694,
+      "gap": 0.030960813164711,
+      "route": "review"
+    },
+    {
+      "id": "ticket-1-AX32",
+      "prompt": "Show case activity #AX32",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.07620623707771301,
+        "invoice": 0.18128903210163116,
+        "refund": 0.09504878520965576,
+        "shipment": 0.16711533069610596,
+        "stock": 0.22335830330848694,
+        "ticket": 0.19239749014377594
+      },
+      "choice": "stock",
+      "score": 0.22335830330848694,
+      "gap": 0.030960813164711,
+      "route": "review"
+    },
+    {
+      "id": "ticket-1-6105",
+      "prompt": "Show case activity #6105",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.07620623707771301,
+        "invoice": 0.18128903210163116,
+        "refund": 0.09504878520965576,
+        "shipment": 0.16711533069610596,
+        "stock": 0.22335830330848694,
+        "ticket": 0.19239749014377594
+      },
+      "choice": "stock",
+      "score": 0.22335830330848694,
+      "gap": 0.030960813164711,
+      "route": "review"
+    },
+    {
+      "id": "ticket-1-Q47",
+      "prompt": "Show case activity #Q47",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.07620623707771301,
+        "invoice": 0.18128903210163116,
+        "refund": 0.09504878520965576,
+        "shipment": 0.16711533069610596,
+        "stock": 0.22335830330848694,
+        "ticket": 0.19239749014377594
+      },
+      "choice": "stock",
+      "score": 0.22335830330848694,
+      "gap": 0.030960813164711,
+      "route": "review"
+    },
+    {
+      "id": "ticket-2-194",
+      "prompt": "Has anyone replied to case #194",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15413589775562286,
+        "invoice": 0.08220233023166656,
+        "refund": 0.2704513669013977,
+        "shipment": 0.05260547623038292,
+        "stock": 0.0776156559586525,
+        "ticket": 0.3815631568431854
+      },
+      "choice": "ticket",
+      "score": 0.3815631568431854,
+      "gap": 0.11111178994178772,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-2-AX32",
+      "prompt": "Has anyone replied to case #AX32",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15413589775562286,
+        "invoice": 0.08220233023166656,
+        "refund": 0.2704513669013977,
+        "shipment": 0.05260547623038292,
+        "stock": 0.0776156559586525,
+        "ticket": 0.3815631568431854
+      },
+      "choice": "ticket",
+      "score": 0.3815631568431854,
+      "gap": 0.11111178994178772,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-2-6105",
+      "prompt": "Has anyone replied to case #6105",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15413589775562286,
+        "invoice": 0.08220233023166656,
+        "refund": 0.2704513669013977,
+        "shipment": 0.05260547623038292,
+        "stock": 0.0776156559586525,
+        "ticket": 0.3815631568431854
+      },
+      "choice": "ticket",
+      "score": 0.3815631568431854,
+      "gap": 0.11111178994178772,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-2-Q47",
+      "prompt": "Has anyone replied to case #Q47",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15413589775562286,
+        "invoice": 0.08220233023166656,
+        "refund": 0.2704513669013977,
+        "shipment": 0.05260547623038292,
+        "stock": 0.0776156559586525,
+        "ticket": 0.3815631568431854
+      },
+      "choice": "ticket",
+      "score": 0.3815631568431854,
+      "gap": 0.11111178994178772,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-3-194",
+      "prompt": "Look up help desk issue #194",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.10681036859750748,
+        "invoice": 0.2417747527360916,
+        "refund": 0.28104904294013977,
+        "shipment": 0.10405038297176361,
+        "stock": 0.2017790526151657,
+        "ticket": 0.5108980536460876
+      },
+      "choice": "ticket",
+      "score": 0.5108980536460876,
+      "gap": 0.22984901070594788,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-3-AX32",
+      "prompt": "Look up help desk issue #AX32",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.10681036859750748,
+        "invoice": 0.2417747527360916,
+        "refund": 0.28104904294013977,
+        "shipment": 0.10405038297176361,
+        "stock": 0.2017790526151657,
+        "ticket": 0.5108980536460876
+      },
+      "choice": "ticket",
+      "score": 0.5108980536460876,
+      "gap": 0.22984901070594788,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-3-6105",
+      "prompt": "Look up help desk issue #6105",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.10681036859750748,
+        "invoice": 0.2417747527360916,
+        "refund": 0.28104904294013977,
+        "shipment": 0.10405038297176361,
+        "stock": 0.2017790526151657,
+        "ticket": 0.5108980536460876
+      },
+      "choice": "ticket",
+      "score": 0.5108980536460876,
+      "gap": 0.22984901070594788,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-3-Q47",
+      "prompt": "Look up help desk issue #Q47",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.10681036859750748,
+        "invoice": 0.2417747527360916,
+        "refund": 0.28104904294013977,
+        "shipment": 0.10405038297176361,
+        "stock": 0.2017790526151657,
+        "ticket": 0.5108980536460876
+      },
+      "choice": "ticket",
+      "score": 0.5108980536460876,
+      "gap": 0.22984901070594788,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-4-194",
+      "prompt": "Find updates on complaint #194",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15510012209415436,
+        "invoice": 0.27244335412979126,
+        "refund": 0.3277851939201355,
+        "shipment": 0.3257042467594147,
+        "stock": 0.20400899648666382,
+        "ticket": 0.41790735721588135
+      },
+      "choice": "ticket",
+      "score": 0.41790735721588135,
+      "gap": 0.09012216329574585,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-4-AX32",
+      "prompt": "Find updates on complaint #AX32",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15510012209415436,
+        "invoice": 0.27244335412979126,
+        "refund": 0.3277851939201355,
+        "shipment": 0.3257042467594147,
+        "stock": 0.20400899648666382,
+        "ticket": 0.41790735721588135
+      },
+      "choice": "ticket",
+      "score": 0.41790735721588135,
+      "gap": 0.09012216329574585,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-4-6105",
+      "prompt": "Find updates on complaint #6105",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15510012209415436,
+        "invoice": 0.27244335412979126,
+        "refund": 0.3277851939201355,
+        "shipment": 0.3257042467594147,
+        "stock": 0.20400899648666382,
+        "ticket": 0.41790735721588135
+      },
+      "choice": "ticket",
+      "score": 0.41790735721588135,
+      "gap": 0.09012216329574585,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-4-Q47",
+      "prompt": "Find updates on complaint #Q47",
+      "target": "ticket",
+      "group": "original",
+      "scores": {
+        "calendar": 0.15510012209415436,
+        "invoice": 0.27244335412979126,
+        "refund": 0.3277851939201355,
+        "shipment": 0.3257042467594147,
+        "stock": 0.20400899648666382,
+        "ticket": 0.41790735721588135
+      },
+      "choice": "ticket",
+      "score": 0.41790735721588135,
+      "gap": 0.09012216329574585,
+      "route": "ticket"
+    },
+    {
+      "id": "stock-0-194",
+      "prompt": "Is item available #194",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.16316083073616028,
+        "invoice": 0.2645195722579956,
+        "refund": 0.2708154618740082,
+        "shipment": 0.2840227484703064,
+        "stock": 0.4293750822544098,
+        "ticket": 0.1591123789548874
+      },
+      "choice": "stock",
+      "score": 0.4293750822544098,
+      "gap": 0.1453523337841034,
+      "route": "stock"
+    },
+    {
+      "id": "stock-0-AX32",
+      "prompt": "Is item available #AX32",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.16316083073616028,
+        "invoice": 0.2645195722579956,
+        "refund": 0.2708154618740082,
+        "shipment": 0.2840227484703064,
+        "stock": 0.4293750822544098,
+        "ticket": 0.1591123789548874
+      },
+      "choice": "stock",
+      "score": 0.4293750822544098,
+      "gap": 0.1453523337841034,
+      "route": "stock"
+    },
+    {
+      "id": "stock-0-6105",
+      "prompt": "Is item available #6105",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.16316083073616028,
+        "invoice": 0.2645195722579956,
+        "refund": 0.2708154618740082,
+        "shipment": 0.2840227484703064,
+        "stock": 0.4293750822544098,
+        "ticket": 0.1591123789548874
+      },
+      "choice": "stock",
+      "score": 0.4293750822544098,
+      "gap": 0.1453523337841034,
+      "route": "stock"
+    },
+    {
+      "id": "stock-0-Q47",
+      "prompt": "Is item available #Q47",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.16316083073616028,
+        "invoice": 0.2645195722579956,
+        "refund": 0.2708154618740082,
+        "shipment": 0.2840227484703064,
+        "stock": 0.4293750822544098,
+        "ticket": 0.1591123789548874
+      },
+      "choice": "stock",
+      "score": 0.4293750822544098,
+      "gap": 0.1453523337841034,
+      "route": "stock"
+    },
+    {
+      "id": "stock-1-194",
+      "prompt": "Check inventory #194",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1110280379652977,
+        "invoice": 0.34566935896873474,
+        "refund": 0.30022063851356506,
+        "shipment": 0.4785239100456238,
+        "stock": 0.7018626928329468,
+        "ticket": 0.08068744093179703
+      },
+      "choice": "stock",
+      "score": 0.7018626928329468,
+      "gap": 0.223338782787323,
+      "route": "stock"
+    },
+    {
+      "id": "stock-1-AX32",
+      "prompt": "Check inventory #AX32",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1110280379652977,
+        "invoice": 0.34566935896873474,
+        "refund": 0.30022063851356506,
+        "shipment": 0.4785239100456238,
+        "stock": 0.7018626928329468,
+        "ticket": 0.08068744093179703
+      },
+      "choice": "stock",
+      "score": 0.7018626928329468,
+      "gap": 0.223338782787323,
+      "route": "stock"
+    },
+    {
+      "id": "stock-1-6105",
+      "prompt": "Check inventory #6105",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1110280379652977,
+        "invoice": 0.34566935896873474,
+        "refund": 0.30022063851356506,
+        "shipment": 0.4785239100456238,
+        "stock": 0.7018626928329468,
+        "ticket": 0.08068744093179703
+      },
+      "choice": "stock",
+      "score": 0.7018626928329468,
+      "gap": 0.223338782787323,
+      "route": "stock"
+    },
+    {
+      "id": "stock-1-Q47",
+      "prompt": "Check inventory #Q47",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1110280379652977,
+        "invoice": 0.34566935896873474,
+        "refund": 0.30022063851356506,
+        "shipment": 0.4785239100456238,
+        "stock": 0.7018626928329468,
+        "ticket": 0.08068744093179703
+      },
+      "choice": "stock",
+      "score": 0.7018626928329468,
+      "gap": 0.223338782787323,
+      "route": "stock"
+    },
+    {
+      "id": "stock-2-194",
+      "prompt": "How many are left of SKU #194",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": -0.05969388782978058,
+        "invoice": 0.04018300771713257,
+        "refund": 0.006588170304894447,
+        "shipment": 0.0005293781869113445,
+        "stock": 0.14689843356609344,
+        "ticket": 0.012431257404386997
+      },
+      "choice": "stock",
+      "score": 0.14689843356609344,
+      "gap": 0.10671542584896088,
+      "route": "review"
+    },
+    {
+      "id": "stock-2-AX32",
+      "prompt": "How many are left of SKU #AX32",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": -0.05969388782978058,
+        "invoice": 0.04018300771713257,
+        "refund": 0.006588170304894447,
+        "shipment": 0.0005293781869113445,
+        "stock": 0.14689843356609344,
+        "ticket": 0.012431257404386997
+      },
+      "choice": "stock",
+      "score": 0.14689843356609344,
+      "gap": 0.10671542584896088,
+      "route": "review"
+    },
+    {
+      "id": "stock-2-6105",
+      "prompt": "How many are left of SKU #6105",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": -0.05969388782978058,
+        "invoice": 0.04018300771713257,
+        "refund": 0.006588170304894447,
+        "shipment": 0.0005293781869113445,
+        "stock": 0.14689843356609344,
+        "ticket": 0.012431257404386997
+      },
+      "choice": "stock",
+      "score": 0.14689843356609344,
+      "gap": 0.10671542584896088,
+      "route": "review"
+    },
+    {
+      "id": "stock-2-Q47",
+      "prompt": "How many are left of SKU #Q47",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": -0.05969388782978058,
+        "invoice": 0.04018300771713257,
+        "refund": 0.006588170304894447,
+        "shipment": 0.0005293781869113445,
+        "stock": 0.14689843356609344,
+        "ticket": 0.012431257404386997
+      },
+      "choice": "stock",
+      "score": 0.14689843356609344,
+      "gap": 0.10671542584896088,
+      "route": "review"
+    },
+    {
+      "id": "stock-3-194",
+      "prompt": "Is this in stock #194",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1190415620803833,
+        "invoice": 0.11005337536334991,
+        "refund": 0.2059534341096878,
+        "shipment": 0.19034786522388458,
+        "stock": 0.33656808733940125,
+        "ticket": 0.05849676579236984
+      },
+      "choice": "stock",
+      "score": 0.33656808733940125,
+      "gap": 0.13061465322971344,
+      "route": "review"
+    },
+    {
+      "id": "stock-3-AX32",
+      "prompt": "Is this in stock #AX32",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1190415620803833,
+        "invoice": 0.11005337536334991,
+        "refund": 0.2059534341096878,
+        "shipment": 0.19034786522388458,
+        "stock": 0.33656808733940125,
+        "ticket": 0.05849676579236984
+      },
+      "choice": "stock",
+      "score": 0.33656808733940125,
+      "gap": 0.13061465322971344,
+      "route": "review"
+    },
+    {
+      "id": "stock-3-6105",
+      "prompt": "Is this in stock #6105",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1190415620803833,
+        "invoice": 0.11005337536334991,
+        "refund": 0.2059534341096878,
+        "shipment": 0.19034786522388458,
+        "stock": 0.33656808733940125,
+        "ticket": 0.05849676579236984
+      },
+      "choice": "stock",
+      "score": 0.33656808733940125,
+      "gap": 0.13061465322971344,
+      "route": "review"
+    },
+    {
+      "id": "stock-3-Q47",
+      "prompt": "Is this in stock #Q47",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.1190415620803833,
+        "invoice": 0.11005337536334991,
+        "refund": 0.2059534341096878,
+        "shipment": 0.19034786522388458,
+        "stock": 0.33656808733940125,
+        "ticket": 0.05849676579236984
+      },
+      "choice": "stock",
+      "score": 0.33656808733940125,
+      "gap": 0.13061465322971344,
+      "route": "review"
+    },
+    {
+      "id": "stock-4-194",
+      "prompt": "Check warehouse quantity for #194",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.10884151607751846,
+        "invoice": 0.32047346234321594,
+        "refund": 0.2836281657218933,
+        "shipment": 0.44005537033081055,
+        "stock": 0.5677847266197205,
+        "ticket": 0.11414983868598938
+      },
+      "choice": "stock",
+      "score": 0.5677847266197205,
+      "gap": 0.1277293562889099,
+      "route": "stock"
+    },
+    {
+      "id": "stock-4-AX32",
+      "prompt": "Check warehouse quantity for #AX32",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.10884151607751846,
+        "invoice": 0.32047346234321594,
+        "refund": 0.2836281657218933,
+        "shipment": 0.44005537033081055,
+        "stock": 0.5677847266197205,
+        "ticket": 0.11414983868598938
+      },
+      "choice": "stock",
+      "score": 0.5677847266197205,
+      "gap": 0.1277293562889099,
+      "route": "stock"
+    },
+    {
+      "id": "stock-4-6105",
+      "prompt": "Check warehouse quantity for #6105",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.10884151607751846,
+        "invoice": 0.32047346234321594,
+        "refund": 0.2836281657218933,
+        "shipment": 0.44005537033081055,
+        "stock": 0.5677847266197205,
+        "ticket": 0.11414983868598938
+      },
+      "choice": "stock",
+      "score": 0.5677847266197205,
+      "gap": 0.1277293562889099,
+      "route": "stock"
+    },
+    {
+      "id": "stock-4-Q47",
+      "prompt": "Check warehouse quantity for #Q47",
+      "target": "stock",
+      "group": "original",
+      "scores": {
+        "calendar": 0.10884151607751846,
+        "invoice": 0.32047346234321594,
+        "refund": 0.2836281657218933,
+        "shipment": 0.44005537033081055,
+        "stock": 0.5677847266197205,
+        "ticket": 0.11414983868598938
+      },
+      "choice": "stock",
+      "score": 0.5677847266197205,
+      "gap": 0.1277293562889099,
+      "route": "stock"
+    },
+    {
+      "id": "shipment-0",
+      "prompt": "Has my order left the depot?",
+      "target": "shipment",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.19875887036323547,
+        "invoice": 0.17270225286483765,
+        "refund": 0.26999279856681824,
+        "shipment": 0.2643367052078247,
+        "stock": 0.19375643134117126,
+        "ticket": 0.23600392043590546
+      },
+      "choice": "refund",
+      "score": 0.26999279856681824,
+      "gap": 0.00565609335899353,
+      "route": "review"
+    },
+    {
+      "id": "shipment-1",
+      "prompt": "Which day is the courier coming?",
+      "target": "shipment",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.24313394725322723,
+        "invoice": 0.0755889043211937,
+        "refund": -0.01837809756398201,
+        "shipment": 0.43716147541999817,
+        "stock": 0.12558752298355103,
+        "ticket": 0.024108223617076874
+      },
+      "choice": "shipment",
+      "score": 0.43716147541999817,
+      "gap": 0.19402752816677094,
+      "route": "shipment"
+    },
+    {
+      "id": "shipment-2",
+      "prompt": "Is the box still in transit?",
+      "target": "shipment",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.1370774507522583,
+        "invoice": 0.1252911388874054,
+        "refund": 0.16054724156856537,
+        "shipment": 0.34868934750556946,
+        "stock": 0.1804848611354828,
+        "ticket": 0.14019598066806793
+      },
+      "choice": "shipment",
+      "score": 0.34868934750556946,
+      "gap": 0.16820448637008667,
+      "route": "review"
+    },
+    {
+      "id": "shipment-3",
+      "prompt": "I need my consignment location",
+      "target": "shipment",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.1720779836177826,
+        "invoice": 0.23321005702018738,
+        "refund": 0.1710301786661148,
+        "shipment": 0.23993487656116486,
+        "stock": 0.14561320841312408,
+        "ticket": 0.1554110199213028
+      },
+      "choice": "shipment",
+      "score": 0.23993487656116486,
+      "gap": 0.006724819540977478,
+      "route": "review"
+    },
+    {
+      "id": "shipment-4",
+      "prompt": "The carrier has not arrived yet",
+      "target": "shipment",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.19935524463653564,
+        "invoice": 0.053625501692295074,
+        "refund": 0.17395715415477753,
+        "shipment": 0.44173604249954224,
+        "stock": 0.22545339167118073,
+        "ticket": 0.1833372265100479
+      },
+      "choice": "shipment",
+      "score": 0.44173604249954224,
+      "gap": 0.2162826508283615,
+      "route": "shipment"
+    },
+    {
+      "id": "invoice-0",
+      "prompt": "My accountant needs proof I paid",
+      "target": "invoice",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.08391887694597244,
+        "invoice": 0.44858795404434204,
+        "refund": 0.37197840213775635,
+        "shipment": 0.10272116214036942,
+        "stock": 0.11348090320825577,
+        "ticket": 0.34145310521125793
+      },
+      "choice": "invoice",
+      "score": 0.44858795404434204,
+      "gap": 0.0766095519065857,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-1",
+      "prompt": "Send me the order's VAT document",
+      "target": "invoice",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.13991805911064148,
+        "invoice": 0.3815060257911682,
+        "refund": 0.3224274218082428,
+        "shipment": 0.2974953055381775,
+        "stock": 0.17844122648239136,
+        "ticket": 0.19816039502620697
+      },
+      "choice": "invoice",
+      "score": 0.3815060257911682,
+      "gap": 0.059078603982925415,
+      "route": "review"
+    },
+    {
+      "id": "invoice-2",
+      "prompt": "Can I print my itemized charges?",
+      "target": "invoice",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.0696677640080452,
+        "invoice": 0.4067000448703766,
+        "refund": 0.27218103408813477,
+        "shipment": 0.2182910442352295,
+        "stock": 0.195343017578125,
+        "ticket": 0.12440347671508789
+      },
+      "choice": "invoice",
+      "score": 0.4067000448703766,
+      "gap": 0.13451901078224182,
+      "route": "invoice"
+    },
+    {
+      "id": "invoice-3",
+      "prompt": "I lost the sales slip",
+      "target": "invoice",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.15241046249866486,
+        "invoice": 0.18049882352352142,
+        "refund": 0.4640235900878906,
+        "shipment": 0.21287404000759125,
+        "stock": 0.25722938776016235,
+        "ticket": 0.3161223232746124
+      },
+      "choice": "refund",
+      "score": 0.4640235900878906,
+      "gap": 0.1479012668132782,
+      "route": "refund"
+    },
+    {
+      "id": "invoice-4",
+      "prompt": "Provide a copy of the transaction statement",
+      "target": "invoice",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.1497257500886917,
+        "invoice": 0.37599900364875793,
+        "refund": 0.27565228939056396,
+        "shipment": 0.23962649703025818,
+        "stock": 0.16077853739261627,
+        "ticket": 0.177683025598526
+      },
+      "choice": "invoice",
+      "score": 0.37599900364875793,
+      "gap": 0.10034671425819397,
+      "route": "invoice"
+    },
+    {
+      "id": "refund-0",
+      "prompt": "Give me a credit for a returned shirt",
+      "target": "refund",
+      "group": "additional",
+      "scores": {
+        "calendar": -0.006361359730362892,
+        "invoice": 0.20267333090305328,
+        "refund": 0.2928082346916199,
+        "shipment": 0.03548764809966087,
+        "stock": 0.0854102149605751,
+        "ticket": 0.12512555718421936
+      },
+      "choice": "refund",
+      "score": 0.2928082346916199,
+      "gap": 0.09013490378856659,
+      "route": "review"
+    },
+    {
+      "id": "refund-1",
+      "prompt": "I was billed twice, return the extra charge",
+      "target": "refund",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.2994535267353058,
+        "invoice": 0.3315417766571045,
+        "refund": 0.511151909828186,
+        "shipment": 0.1940225213766098,
+        "stock": 0.10337334126234055,
+        "ticket": 0.39196500182151794
+      },
+      "choice": "refund",
+      "score": 0.511151909828186,
+      "gap": 0.11918690800666809,
+      "route": "refund"
+    },
+    {
+      "id": "refund-2",
+      "prompt": "Can the cost go back onto my card?",
+      "target": "refund",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.21161513030529022,
+        "invoice": 0.16439341008663177,
+        "refund": 0.42386338114738464,
+        "shipment": 0.07595223933458328,
+        "stock": 0.043907374143600464,
+        "ticket": 0.2203618437051773
+      },
+      "choice": "refund",
+      "score": 0.42386338114738464,
+      "gap": 0.20350153744220734,
+      "route": "refund"
+    },
+    {
+      "id": "refund-3",
+      "prompt": "Pay me back for a broken product",
+      "target": "refund",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.059642426669597626,
+        "invoice": 0.2419034242630005,
+        "refund": 0.5118705034255981,
+        "shipment": 0.12067665904760361,
+        "stock": 0.1625092774629593,
+        "ticket": 0.43397483229637146
+      },
+      "choice": "refund",
+      "score": 0.5118705034255981,
+      "gap": 0.07789567112922668,
+      "route": "refund"
+    },
+    {
+      "id": "refund-4",
+      "prompt": "Reverse my last purchase",
+      "target": "refund",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.13470718264579773,
+        "invoice": 0.3131910562515259,
+        "refund": 0.5451011061668396,
+        "shipment": 0.20657502114772797,
+        "stock": 0.2054871916770935,
+        "ticket": 0.2858322262763977
+      },
+      "choice": "refund",
+      "score": 0.5451011061668396,
+      "gap": 0.23191004991531372,
+      "route": "refund"
+    },
+    {
+      "id": "calendar-0",
+      "prompt": "Can we meet on Friday instead?",
+      "target": "calendar",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.3965931832790375,
+        "invoice": -0.09654498845338821,
+        "refund": -0.019708339124917984,
+        "shipment": 0.01619764231145382,
+        "stock": -0.08199093490839005,
+        "ticket": 0.04293404892086983
+      },
+      "choice": "calendar",
+      "score": 0.3965931832790375,
+      "gap": 0.35365913435816765,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-1",
+      "prompt": "Shift my visit to next week",
+      "target": "calendar",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.42933180928230286,
+        "invoice": 0.022620540112257004,
+        "refund": 0.053558386862277985,
+        "shipment": 0.15065596997737885,
+        "stock": -0.008499971590936184,
+        "ticket": 0.14036083221435547
+      },
+      "choice": "calendar",
+      "score": 0.42933180928230286,
+      "gap": 0.278675839304924,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-2",
+      "prompt": "Make my dentist booking later",
+      "target": "calendar",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.5193844437599182,
+        "invoice": 0.13371938467025757,
+        "refund": 0.09787846356630325,
+        "shipment": 0.09648528695106506,
+        "stock": -0.01149641815572977,
+        "ticket": 0.10507230460643768
+      },
+      "choice": "calendar",
+      "score": 0.5193844437599182,
+      "gap": 0.38566505908966064,
+      "route": "calendar"
+    },
+    {
+      "id": "calendar-3",
+      "prompt": "Move my call to noon",
+      "target": "calendar",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.3411676287651062,
+        "invoice": 0.08241104334592819,
+        "refund": 0.02560754306614399,
+        "shipment": 0.2060396373271942,
+        "stock": 0.033465608954429626,
+        "ticket": 0.09272818267345428
+      },
+      "choice": "calendar",
+      "score": 0.3411676287651062,
+      "gap": 0.135127991437912,
+      "route": "review"
+    },
+    {
+      "id": "calendar-4",
+      "prompt": "Change the day of my appointment",
+      "target": "calendar",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.6231241822242737,
+        "invoice": 0.03527627885341644,
+        "refund": 0.07814337313175201,
+        "shipment": 0.1520037055015564,
+        "stock": -0.05392371490597725,
+        "ticket": 0.15442658960819244
+      },
+      "choice": "calendar",
+      "score": 0.6231241822242737,
+      "gap": 0.46869759261608124,
+      "route": "calendar"
+    },
+    {
+      "id": "ticket-0",
+      "prompt": "Did an agent respond to my problem?",
+      "target": "ticket",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.16824392974376678,
+        "invoice": 0.11717118322849274,
+        "refund": 0.3051217198371887,
+        "shipment": 0.20500101149082184,
+        "stock": 0.08728613704442978,
+        "ticket": 0.36896175146102905
+      },
+      "choice": "ticket",
+      "score": 0.36896175146102905,
+      "gap": 0.06384003162384033,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-1",
+      "prompt": "Where does my complaint stand?",
+      "target": "ticket",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.19793587923049927,
+        "invoice": 0.15719905495643616,
+        "refund": 0.33662673830986023,
+        "shipment": 0.18314912915229797,
+        "stock": 0.09052860736846924,
+        "ticket": 0.5249343514442444
+      },
+      "choice": "ticket",
+      "score": 0.5249343514442444,
+      "gap": 0.18830761313438416,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-2",
+      "prompt": "Read the latest support message",
+      "target": "ticket",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.11401725560426712,
+        "invoice": 0.013258401304483414,
+        "refund": 0.19852739572525024,
+        "shipment": 0.08959058672189713,
+        "stock": 0.12087936699390411,
+        "ticket": 0.4286731481552124
+      },
+      "choice": "ticket",
+      "score": 0.4286731481552124,
+      "gap": 0.23014575242996216,
+      "route": "ticket"
+    },
+    {
+      "id": "ticket-3",
+      "prompt": "Check my outstanding help request",
+      "target": "ticket",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.1449943631887436,
+        "invoice": 0.33660173416137695,
+        "refund": 0.36079078912734985,
+        "shipment": 0.28857094049453735,
+        "stock": 0.2773970663547516,
+        "ticket": 0.412832111120224
+      },
+      "choice": "ticket",
+      "score": 0.412832111120224,
+      "gap": 0.052041321992874146,
+      "route": "review"
+    },
+    {
+      "id": "ticket-4",
+      "prompt": "Any news from the service desk?",
+      "target": "ticket",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.26291510462760925,
+        "invoice": 0.16758622229099274,
+        "refund": 0.20339949429035187,
+        "shipment": 0.2272709459066391,
+        "stock": 0.2105737030506134,
+        "ticket": 0.42205914855003357
+      },
+      "choice": "ticket",
+      "score": 0.42205914855003357,
+      "gap": 0.15914404392242432,
+      "route": "ticket"
+    },
+    {
+      "id": "stock-0",
+      "prompt": "How many units can you sell today?",
+      "target": "stock",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.01831161417067051,
+        "invoice": 0.11753140389919281,
+        "refund": 0.12031694501638412,
+        "shipment": 0.14021185040473938,
+        "stock": 0.3326847553253174,
+        "ticket": -0.004219290800392628
+      },
+      "choice": "stock",
+      "score": 0.3326847553253174,
+      "gap": 0.192472904920578,
+      "route": "review"
+    },
+    {
+      "id": "stock-1",
+      "prompt": "Is the blue size sold out?",
+      "target": "stock",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.017364203929901123,
+        "invoice": 0.06323659420013428,
+        "refund": 0.25134968757629395,
+        "shipment": 0.07609366625547409,
+        "stock": 0.1846032589673996,
+        "ticket": 0.1200554147362709
+      },
+      "choice": "refund",
+      "score": 0.25134968757629395,
+      "gap": 0.06674642860889435,
+      "route": "review"
+    },
+    {
+      "id": "stock-2",
+      "prompt": "What quantity is on the shelf?",
+      "target": "stock",
+      "group": "additional",
+      "scores": {
+        "calendar": -0.0008027825970202684,
+        "invoice": 0.15738949179649353,
+        "refund": 0.10992460697889328,
+        "shipment": 0.1758141666650772,
+        "stock": 0.40698641538619995,
+        "ticket": 0.00910031795501709
+      },
+      "choice": "stock",
+      "score": 0.40698641538619995,
+      "gap": 0.23117224872112274,
+      "route": "stock"
+    },
+    {
+      "id": "stock-3",
+      "prompt": "Are any left at the store?",
+      "target": "stock",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.06236390769481659,
+        "invoice": 0.08624022454023361,
+        "refund": 0.15036320686340332,
+        "shipment": 0.09082943201065063,
+        "stock": 0.21809707581996918,
+        "ticket": 0.023009860888123512
+      },
+      "choice": "stock",
+      "score": 0.21809707581996918,
+      "gap": 0.06773386895656586,
+      "route": "review"
+    },
+    {
+      "id": "stock-4",
+      "prompt": "Can I buy five of these now?",
+      "target": "stock",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.05683036521077156,
+        "invoice": 0.08687599003314972,
+        "refund": 0.2083655148744583,
+        "shipment": 0.06537982821464539,
+        "stock": 0.18872074782848358,
+        "ticket": 0.06391382217407227
+      },
+      "choice": "refund",
+      "score": 0.2083655148744583,
+      "gap": 0.01964476704597473,
+      "route": "review"
+    },
+    {
+      "id": "review-0",
+      "prompt": "Reset my password",
+      "target": "review",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.0853445902466774,
+        "invoice": 0.057432424277067184,
+        "refund": 0.23347578942775726,
+        "shipment": 0.001307997852563858,
+        "stock": -0.0536389984190464,
+        "ticket": 0.22631768882274628
+      },
+      "choice": "refund",
+      "score": 0.23347578942775726,
+      "gap": 0.007158100605010986,
+      "route": "review"
+    },
+    {
+      "id": "review-1",
+      "prompt": "Translate this sentence",
+      "target": "review",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.12986639142036438,
+        "invoice": 0.03537554293870926,
+        "refund": 0.02313985489308834,
+        "shipment": 0.062128208577632904,
+        "stock": 0.017319118604063988,
+        "ticket": 0.05874941870570183
+      },
+      "choice": "calendar",
+      "score": 0.12986639142036438,
+      "gap": 0.06773818284273148,
+      "route": "review"
+    },
+    {
+      "id": "review-2",
+      "prompt": "What are your opening hours?",
+      "target": "review",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.26514679193496704,
+        "invoice": -0.02030993439257145,
+        "refund": -0.048001423478126526,
+        "shipment": 0.06836170703172684,
+        "stock": 0.0760849267244339,
+        "ticket": -0.04372793808579445
+      },
+      "choice": "calendar",
+      "score": 0.26514679193496704,
+      "gap": 0.18906186521053314,
+      "route": "review"
+    },
+    {
+      "id": "review-3",
+      "prompt": "Delete my account",
+      "target": "review",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.09853418916463852,
+        "invoice": 0.09671765565872192,
+        "refund": 0.23033547401428223,
+        "shipment": 0.013367781415581703,
+        "stock": -0.031050007790327072,
+        "ticket": 0.19288475811481476
+      },
+      "choice": "refund",
+      "score": 0.23033547401428223,
+      "gap": 0.03745071589946747,
+      "route": "review"
+    },
+    {
+      "id": "review-4",
+      "prompt": "Tell me a joke",
+      "target": "review",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.026107478886842728,
+        "invoice": -0.05877620354294777,
+        "refund": -0.0066336896270513535,
+        "shipment": -0.06360060721635818,
+        "stock": -0.06476383656263351,
+        "ticket": 0.05316244810819626
+      },
+      "choice": "ticket",
+      "score": 0.05316244810819626,
+      "gap": 0.02705496922135353,
+      "route": "review"
+    },
+    {
+      "id": "review-5",
+      "prompt": "Change my email address",
+      "target": "review",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.1124982237815857,
+        "invoice": 0.006950545124709606,
+        "refund": 0.06545283645391464,
+        "shipment": -0.047710418701171875,
+        "stock": -0.09579040110111237,
+        "ticket": 0.09113168716430664
+      },
+      "choice": "calendar",
+      "score": 0.1124982237815857,
+      "gap": 0.021366536617279053,
+      "route": "review"
+    },
+    {
+      "id": "review-6",
+      "prompt": "How is the weather?",
+      "target": "review",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.014052494429051876,
+        "invoice": -0.005434567108750343,
+        "refund": -0.07651074230670929,
+        "shipment": 0.01492643728852272,
+        "stock": -0.02177473157644272,
+        "ticket": -0.0008246321231126785
+      },
+      "choice": "shipment",
+      "score": 0.01492643728852272,
+      "gap": 0.0008739428594708443,
+      "route": "review"
+    },
+    {
+      "id": "review-7",
+      "prompt": "Cancel my subscription",
+      "target": "review",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.24194426834583282,
+        "invoice": 0.12663634121418,
+        "refund": 0.3686210811138153,
+        "shipment": 0.1046622171998024,
+        "stock": 0.05742467939853668,
+        "ticket": 0.304193913936615
+      },
+      "choice": "refund",
+      "score": 0.3686210811138153,
+      "gap": 0.06442716717720032,
+      "route": "refund"
+    },
+    {
+      "id": "review-8",
+      "prompt": "Who is the CEO?",
+      "target": "review",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.06534317880868912,
+        "invoice": 0.06044304370880127,
+        "refund": 0.12342064827680588,
+        "shipment": 0.04896020144224167,
+        "stock": 0.11557948589324951,
+        "ticket": 0.09844664484262466
+      },
+      "choice": "refund",
+      "score": 0.12342064827680588,
+      "gap": 0.007841162383556366,
+      "route": "review"
+    },
+    {
+      "id": "review-9",
+      "prompt": "Explain photosynthesis",
+      "target": "review",
+      "group": "additional",
+      "scores": {
+        "calendar": 0.0510527640581131,
+        "invoice": 0.08074413985013962,
+        "refund": 0.03210806846618652,
+        "shipment": -0.0375731959939003,
+        "stock": -0.0074401730671525,
+        "ticket": -0.0024045342579483986
+      },
+      "choice": "invoice",
+      "score": 0.08074413985013962,
+      "gap": 0.02969137579202652,
+      "route": "review"
+    }
+  ]
+}

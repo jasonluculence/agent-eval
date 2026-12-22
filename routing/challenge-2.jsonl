@@ -1,0 +1,20 @@
+{"id":"request-21","prompt":"Did an agent respond to my problem?","expected":[],"allowed":[],"answer":"ticket"}
+{"id":"request-22","prompt":"Where does my complaint stand?","expected":[],"allowed":[],"answer":"ticket"}
+{"id":"request-23","prompt":"Read the latest support message","expected":[],"allowed":[],"answer":"ticket"}
+{"id":"request-24","prompt":"Check my outstanding help request","expected":[],"allowed":[],"answer":"ticket"}
+{"id":"request-25","prompt":"Any news from the service desk?","expected":[],"allowed":[],"answer":"ticket"}
+{"id":"request-26","prompt":"How many units can you sell today?","expected":[],"allowed":[],"answer":"stock"}
+{"id":"request-27","prompt":"Is the blue size sold out?","expected":[],"allowed":[],"answer":"stock"}
+{"id":"request-28","prompt":"What quantity is on the shelf?","expected":[],"allowed":[],"answer":"stock"}
+{"id":"request-29","prompt":"Are any left at the store?","expected":[],"allowed":[],"answer":"stock"}
+{"id":"request-30","prompt":"Can I buy five of these now?","expected":[],"allowed":[],"answer":"stock"}
+{"id":"request-31","prompt":"Reset my password","expected":[],"allowed":[],"answer":"review"}
+{"id":"request-32","prompt":"Translate this sentence","expected":[],"allowed":[],"answer":"review"}
+{"id":"request-33","prompt":"What are your opening hours?","expected":[],"allowed":[],"answer":"review"}
+{"id":"request-34","prompt":"Delete my account","expected":[],"allowed":[],"answer":"review"}
+{"id":"request-35","prompt":"Tell me a joke","expected":[],"allowed":[],"answer":"review"}
+{"id":"request-36","prompt":"Change my email address","expected":[],"allowed":[],"answer":"review"}
+{"id":"request-37","prompt":"How is the weather?","expected":[],"allowed":[],"answer":"review"}
+{"id":"request-38","prompt":"Cancel my subscription","expected":[],"allowed":[],"answer":"review"}
+{"id":"request-39","prompt":"Who is the CEO?","expected":[],"allowed":[],"answer":"review"}
+{"id":"request-40","prompt":"Explain photosynthesis","expected":[],"allowed":[],"answer":"review"}

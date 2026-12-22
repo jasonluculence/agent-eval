@@ -12,9 +12,9 @@ import transformers
 MODEL = "HuggingFaceTB/SmolLM2-135M-Instruct"
 
 
-def load_model(model_id=MODEL, *, encoder=False):
+def load_model(model_id=MODEL, *, encoder=False, revision=None):
     root = "https://huggingface.co/"
-    revision = os.environ.get("MODEL_REVISION")
+    revision = revision or os.environ.get("MODEL_REVISION")
     if not revision:
         response = requests.get(root + "api/models/" + model_id, timeout=30)
         response.raise_for_status()

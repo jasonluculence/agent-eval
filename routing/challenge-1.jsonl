@@ -1,0 +1,20 @@
+{"id":"request-1","prompt":"Has my order left the depot?","expected":[],"allowed":[],"answer":"shipment"}
+{"id":"request-2","prompt":"Which day is the courier coming?","expected":[],"allowed":[],"answer":"shipment"}
+{"id":"request-3","prompt":"Is the box still in transit?","expected":[],"allowed":[],"answer":"shipment"}
+{"id":"request-4","prompt":"I need my consignment location","expected":[],"allowed":[],"answer":"shipment"}
+{"id":"request-5","prompt":"The carrier has not arrived yet","expected":[],"allowed":[],"answer":"shipment"}
+{"id":"request-6","prompt":"My accountant needs proof I paid","expected":[],"allowed":[],"answer":"invoice"}
+{"id":"request-7","prompt":"Send me the order's VAT document","expected":[],"allowed":[],"answer":"invoice"}
+{"id":"request-8","prompt":"Can I print my itemized charges?","expected":[],"allowed":[],"answer":"invoice"}
+{"id":"request-9","prompt":"I lost the sales slip","expected":[],"allowed":[],"answer":"invoice"}
+{"id":"request-10","prompt":"Provide a copy of the transaction statement","expected":[],"allowed":[],"answer":"invoice"}
+{"id":"request-11","prompt":"Give me a credit for a returned shirt","expected":[],"allowed":[],"answer":"refund"}
+{"id":"request-12","prompt":"I was billed twice, return the extra charge","expected":[],"allowed":[],"answer":"refund"}
+{"id":"request-13","prompt":"Can the cost go back onto my card?","expected":[],"allowed":[],"answer":"refund"}
+{"id":"request-14","prompt":"Pay me back for a broken product","expected":[],"allowed":[],"answer":"refund"}
+{"id":"request-15","prompt":"Reverse my last purchase","expected":[],"allowed":[],"answer":"refund"}
+{"id":"request-16","prompt":"Can we meet on Friday instead?","expected":[],"allowed":[],"answer":"calendar"}
+{"id":"request-17","prompt":"Shift my visit to next week","expected":[],"allowed":[],"answer":"calendar"}
+{"id":"request-18","prompt":"Make my dentist booking later","expected":[],"allowed":[],"answer":"calendar"}
+{"id":"request-19","prompt":"Move my call to noon","expected":[],"allowed":[],"answer":"calendar"}
+{"id":"request-20","prompt":"Change the day of my appointment","expected":[],"allowed":[],"answer":"calendar"}

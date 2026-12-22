@@ -25,7 +25,7 @@ def rank(scores, minimum=0.35, margin=0.06):
 class Router:
     def __init__(self, tools=TOOLS):
         from model_setup import load_model
-        self.tokenizer,self.model,self.environment=load_model(MODEL_ID,encoder=True)
+        self.tokenizer,self.model,self.environment=load_model(MODEL_ID,encoder=True,revision="1110a243fdf4706b3f48f1d95db1a4f5529b4d41")
         self.keys=sorted(tools)
         self.vectors=self.embed([tools[k] for k in self.keys])
 
